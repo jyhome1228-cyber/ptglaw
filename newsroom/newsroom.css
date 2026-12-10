@@ -48,3 +48,7 @@
   }
 }
 
+
+
+/* Fixed thumbnail frame, proportional center crop. */
+.ptg-newsroom-card__visual img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center center}
