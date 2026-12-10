@@ -21,9 +21,10 @@ const approvedSeeds=columnSeeds.filter(x=>taxNoteIds.has(x.id));
 let articles=approvedSeeds.slice(),filter='all',author='all';
 const isArticle=x=>x&&x.status==='published';
 function picture(x){return x.image||pictures[x.author]||''}
+function authorPicture(x){return pictures[x.author]||'';}
 function authorBox(x,large=false){
  const wrap=document.createElement('div');wrap.className=large?'ptg-column-writer ptg-column-writer--detail':'ptg-column-writer';
- const src=picture(x);
+ const src=authorPicture(x);
  if(src){const img=document.createElement('img');img.src=src;img.alt=x.author+' 프로필 사진';img.loading=large?'eager':'lazy';img.decoding='async';wrap.append(img)}
  const words=document.createElement('div');const name=document.createElement('strong');name.textContent=x.author||'펜타곤 전문가';
  const role=document.createElement('span');const authorRoles={'전승환':'파트너변호사 · 세무사','강건':'파트너변호사','채용현':'대표변호사 · 세무사 · 변리사'};role.textContent=authorRoles[x.author]||(x.source||'펜타곤 법률세무회계');
@@ -129,14 +130,17 @@ async function start(){
   const snap=await getDocs(query(collection(db,'columns'),where('status','==','published')));
   const stored=snap.docs.map(d=>({id:d.id,...d.data()}));
   const merged=new Map(approvedSeeds.map(x=>[x.id,x]));
+  // Once a seed is explicitly managed, the public visibility record controls fallback.
+  const visibility={docs:stored.filter(x=>x.recordType==='visibility').map(x=>({id:x.targetId,data:()=>x}))};
+  for(const entry of visibility.docs){if(entry.data().visible===false)merged.delete(entry.id);}
   for(const item of stored){
+   if(item.recordType==='visibility')continue;
    if(taxNoteIds.has(item.id)){
-    const seed=merged.get(item.id);
-    const newerEdit=item.editorUpdated===true&&item.manuscriptEdition==='docx-original-20261110';merged.set(item.id,newerEdit?{...seed,...item,image:item.image||seed.image}:{...seed,...item,title:seed.title,body:seed.body,summary:seed.summary,kicker:seed.kicker,image:seed.image||item.image});
-   }else if(item.showOnColumnList===true){
-    // Only newly approved admin additions; previous legacy imports stay hidden.
-    merged.set(item.id,item);
-   }
+    const seed=approvedSeeds.find(x=>x.id===item.id);
+    if(visibility.docs.some(d=>d.id===item.id&&d.data().visible===false))continue;
+    const newerEdit=item.editorUpdated===true&&item.manuscriptEdition==='docx-original-20261110';
+    merged.set(item.id,newerEdit?{...seed,...item}:{...seed,...item,title:seed.title,body:seed.body,summary:seed.summary,kicker:seed.kicker,image:seed.image||item.image});
+   }else if(item.showOnColumnList===true){merged.set(item.id,item);}
   }
   articles=[...merged.values()];
  }catch(e){console.warn('칼럼 조회 오류 — 택스노트 기본 6편 표시:',e)}
