@@ -192,3 +192,51 @@ button.inquiry-action{cursor:pointer}.inquiry-action.is-primary{background:#f582
 .ptg-visit-chart-bars.is-hourly{gap:5px}
 .ptg-visit-chart-bars.is-hourly .ptg-visit-chart-bar{width:min(100%,20px)}
 @media(max-width:700px){.ptg-visit-chart{padding:18px 12px 14px}.ptg-visit-chart-bars{gap:3px}.ptg-visit-chart-bars.is-hourly{gap:2px}.ptg-visit-chart-label{font-size:9px}.ptg-visit-chart-head{margin-bottom:12px}.ptg-visit-chart-track{height:108px}.ptg-visit-chart-bars{height:164px}.ptg-visit-chart-bars.is-hourly .ptg-visit-chart-label{font-size:8px}}
+
+
+/* Compact operational workspace — shared across admin views */
+#adminApp{--admin-accent:#f58220;--admin-border:#e2e5e9;--admin-bg:#f5f6f8;grid-template-columns:224px minmax(0,1fr);background:var(--admin-bg);font-size:14px}
+#adminApp[hidden]{display:none!important}
+#adminApp .sidebar{height:100dvh;overflow-y:auto;padding:0 12px 12px;gap:0;scrollbar-width:thin}
+#adminApp .admin-brand{height:72px;display:flex;align-items:center;gap:9px;padding:0 9px;flex:none}
+#adminApp .admin-brand img{width:116px;max-width:70%;height:auto}
+#adminApp .admin-brand span{font-size:12px;color:#343a40;white-space:nowrap}
+#adminApp .sidebar nav{display:flex;flex-direction:column;gap:3px}
+#adminApp .sidebar nav .admin-nav-group{font-size:11px;font-weight:600;color:#737980;margin:19px 10px 5px;line-height:1.4}
+#adminApp .sidebar nav button,#adminApp .sidebar nav a,#adminApp .admin-site-link{display:flex;align-items:center;gap:10px;min-height:39px;padding:9px 10px;font-size:13px;line-height:1.4;color:#333b43;border-radius:6px;font-weight:500}
+#adminApp .admin-nav-icon{width:17px;height:17px;flex:0 0 17px}
+#adminApp .sidebar nav button:hover,#adminApp .sidebar nav a:hover,#adminApp .admin-site-link:hover{background:#f4f5f6}
+#adminApp .sidebar nav button.active{background:#fff0e3;color:#9b4807;font-weight:700}
+#adminApp .sidebar nav button.active .admin-nav-icon{color:#f58220}
+#adminApp .ptg-inquiry-count{margin-left:auto}
+#adminApp .admin-site-link{margin-top:auto;border-top:1px solid var(--admin-border);border-radius:0;padding-top:15px}
+#adminApp .content{width:100%;max-width:none;min-width:0;margin:0;padding:0 30px 32px;align-self:start}
+#adminApp .admin-topbar{position:sticky;top:0;z-index:100;min-height:62px;margin:0 -30px 30px;padding:10px 30px;background:#fff;border-bottom:1px solid var(--admin-border);display:flex;align-items:center;justify-content:space-between;gap:16px}
+#adminApp .admin-topbar>strong{font-size:14px;font-weight:650}
+#adminApp .admin-topbar .account{display:flex;align-items:center;gap:12px;margin:0;min-width:0;font-size:12px}
+#adminApp #connection{border-radius:20px;padding:6px 9px;background:#f3f4f6;color:#555;font-size:11px;white-space:nowrap}
+#adminApp #authName{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adminApp #logout{border-radius:6px;padding:8px 13px;color:#222;white-space:nowrap}
+#adminApp .content>header{margin:0 0 22px;display:block}
+#adminApp .content>header h1{font-size:25px;line-height:1.35;margin:0 0 8px;letter-spacing:-.035em}
+#adminApp .content>header p{font-size:13px;margin:0;line-height:1.6;color:#62676d}
+#adminApp .panel{padding:22px;border:1px solid var(--admin-border);border-radius:9px;box-shadow:none;margin-bottom:16px}
+#adminApp .panel h2{font-size:16px;line-height:1.5;margin-bottom:16px;font-weight:700}
+#adminApp .list-head h2{margin:0}
+#adminApp .fields{gap:16px}
+#adminApp label{font-size:13px}
+#adminApp input:not([type=checkbox]),#adminApp select,#adminApp textarea{font-size:13px;border-radius:6px;padding:10px 12px}
+#adminApp .actions{flex-wrap:wrap}
+#adminApp .actions button,#adminApp .list-head button,#adminApp .cms-item-actions button{font-size:13px;padding:9px 13px;border-radius:6px}
+#adminApp .cms-item{padding:14px 0}
+#adminApp .ptg-overview-card{border-radius:9px!important}
+#adminApp .ptg-overview-icon svg{width:20px;height:20px;display:block}
+#adminApp .ptg-overview-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+#adminApp .admin-recent-table{display:grid;gap:0}
+#adminApp .admin-recent-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(120px,2fr) minmax(65px,auto);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--admin-border);font-size:13px;min-width:0}
+#adminApp .admin-recent-row:last-child{border:0}
+#adminApp .admin-recent-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adminApp .admin-recent-row small{color:#62676d}
+#adminApp button:focus-visible,#adminApp a:focus-visible{outline:2px solid #a94c05;outline-offset:2px}
+@media(max-width:1000px){#adminApp{grid-template-columns:200px minmax(0,1fr)}#adminApp .content{padding:0 20px 24px}#adminApp .admin-topbar{margin:0 -20px 22px;padding:10px 20px}#adminApp #authName{max-width:130px}}
+@media(max-width:750px){#adminApp{display:block}#adminApp .sidebar{position:static;height:auto;padding:0 12px 12px;overflow:visible}#adminApp .admin-brand{height:58px}#adminApp .sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#adminApp .sidebar nav .admin-nav-group{grid-column:1/-1;margin:10px 8px 3px}#adminApp .admin-site-link{margin-top:10px}#adminApp .content{padding:0 14px 20px}#adminApp .admin-topbar{position:static;margin:0 -14px 18px;padding:10px 14px;gap:8px}#adminApp #authName{display:none}#adminApp .admin-topbar .account{gap:6px}#adminApp .content>header h1{font-size:22px}#adminApp .panel{padding:16px}#adminApp .fields{grid-template-columns:1fr}#adminApp .cms-item{flex-wrap:wrap}#adminApp .admin-recent-row{grid-template-columns:minmax(80px,1fr) minmax(0,1.5fr) auto;gap:8px}}
