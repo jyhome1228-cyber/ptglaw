@@ -37,9 +37,8 @@
       <div class="ptg-home-hero__overlay"></div>
       <div class="ptg-home-shell ptg-home-hero__content">
         <div class="ptg-home-hero__copy">
-          <h1>법률과 세무, 어디서부터<br>해결해야 할지 고민이신가요?</h1>
-          <p>상속부터 법인 운영, 세무 문제와 법률 분쟁까지. 펜타곤의 다섯 분야 전문가가 필요한 절차와 대응 방향을 함께 검토합니다.</p>
-          <div class="ptg-hero-actions"><a class="ptg-hero-primary" href="./contact/">전문가 상담신청</a><a class="ptg-hero-secondary" href="#homeNeeds">내게 필요한 업무 찾기</a></div>
+          <div class="ptg-hero-slides" aria-live="off"><div class="ptg-hero-slide is-current" ><h1>하나의 문제, 여러 전문가를<br>찾아다닐 필요는 없습니다.</h1><p>법률·세무·등기·지식재산권·채권추심을 한곳에서 함께 검토합니다.</p><div class="ptg-hero-actions"><a class="ptg-hero-primary" href="./contact/">전문가 상담신청</a><a class="ptg-hero-secondary" href="#homeNeeds">내게 필요한 업무 찾기</a></div></div><div class="ptg-hero-slide" hidden><h2>복잡한 상속 절차,<br>처음부터 함께하겠습니다.</h2><p>상속재산 분할부터 상속세 신고, 상속등기까지 한곳에서 상담하세요.</p><div class="ptg-hero-actions"><a class="ptg-hero-primary" href="./contact/">전문가 상담신청</a><a class="ptg-hero-secondary" href="./inheritance/">상속 원스톱 서비스</a></div></div><div class="ptg-hero-slide" hidden><h2>법인의 시작부터 정리까지,<br>중요한 순간마다 펜타곤.</h2><p>법인설립, 변경등기, 세무 자문, 해산·청산까지 기업의 상황에 맞춰 검토합니다.</p><div class="ptg-hero-actions"><a class="ptg-hero-primary" href="./contact/">전문가 상담신청</a><a class="ptg-hero-secondary" href="./services/registry/">법인 업무 알아보기</a></div></div></div>
+          <div class="ptg-hero-controls" aria-label="배너 선택"><button type="button" data-hero-index="0" aria-label="배너 1" aria-pressed="true"></button><button type="button" data-hero-index="1" aria-label="배너 2" aria-pressed="false"></button><button type="button" data-hero-index="2" aria-label="배너 3" aria-pressed="false"></button><button type="button" class="ptg-hero-pause" aria-label="자동 전환 정지">Ⅱ</button></div>
         </div>
       </div>
     </section>
@@ -302,6 +301,31 @@
     @media(max-width:767px){.ptg-home-hero{height:clamp(588px,88.2svh,756px)!important}.ptg-home-hero h1{font-size:27px!important}.ptg-home-needs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptg-home-need{padding:13px;min-height:145px}.ptg-home-need strong{font-size:14px}.ptg-home-need span{font-size:12px}.ptg-home-needs-bottom{gap:5px}}
     @media(max-width:350px){.ptg-home-needs-grid{grid-template-columns:1fr}.ptg-hero-actions a{padding:0 12px}}
 
+    .ptg-home-hero__overlay{background:linear-gradient(0deg,rgba(8,13,18,.48),rgba(8,13,18,.55))!important}
+    .ptg-home-hero__content{justify-content:center!important;text-align:center;padding-bottom:var(--header-height,88px)!important}
+    .ptg-home-hero__copy{width:100%;max-width:820px!important;text-align:center}
+    .ptg-hero-slides{display:grid;align-items:center;min-height:230px}.ptg-hero-slide{grid-area:1/1}.ptg-hero-slide[hidden]{display:none!important}
+    .ptg-home-hero .ptg-hero-slide h1,.ptg-home-hero .ptg-hero-slide h2{margin:0 auto!important;color:#fff!important;font-size:40px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:-.04em!important;text-align:center}
+    .ptg-home-hero .ptg-hero-slide p{margin:18px auto 0!important;color:#fff!important;text-align:center}
+    .ptg-hero-actions{justify-content:center}
+    .ptg-hero-slide.is-current{animation:ptgHeroFade .65s ease both}@keyframes ptgHeroFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .ptg-hero-controls{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:16px}
+    .ptg-hero-controls button{position:relative;width:30px;height:30px;border:0;background:transparent;cursor:pointer;color:#fff;padding:0}
+    .ptg-hero-controls button[data-hero-index]:before{content:'';position:absolute;inset:12px 5px;background:#ffffff75;border-radius:6px}
+    .ptg-hero-controls button[aria-pressed=true]:before{background:#f58220}
+    .ptg-hero-controls button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    @media(max-width:767px){.ptg-home-hero .ptg-hero-slide h1,.ptg-home-hero .ptg-hero-slide h2{font-size:27px!important}.ptg-hero-slides{min-height:260px}.ptg-home-hero__copy{padding-inline:8px;box-sizing:border-box}}
+    @media(prefers-reduced-motion:reduce){.ptg-hero-slide.is-current{animation:none}}
 </style>
+<script>
+(function(){
+ const root=document.querySelector('.ptg-home-hero'),slides=[...root.querySelectorAll('.ptg-hero-slide')],dots=[...root.querySelectorAll('[data-hero-index]')],pause=root.querySelector('.ptg-hero-pause');let index=0,timer=null,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function show(i){index=i;slides.forEach((s,n)=>{s.hidden=n!==i;s.classList.toggle('is-current',n===i)});dots.forEach((d,n)=>d.setAttribute('aria-pressed',String(n===i)))}
+ function schedule(){clearInterval(timer);if(!stopped&&!document.hidden&&!root.matches(':focus-within')&&!root.matches(':hover'))timer=setInterval(()=>show((index+1)%slides.length),6000)}
+ function sync(){pause.textContent=stopped?'▶':'Ⅱ';pause.setAttribute('aria-label',stopped?'자동 전환 시작':'자동 전환 정지');schedule()}
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);schedule()}));pause.addEventListener('click',()=>{stopped=!stopped;sync()});
+ root.addEventListener('mouseenter',schedule);root.addEventListener('mouseleave',schedule);root.addEventListener('focusin',schedule);root.addEventListener('focusout',()=>setTimeout(schedule,0));document.addEventListener('visibilitychange',schedule);sync();
+})();
+</script>
 </body>
 </html>
