@@ -25,6 +25,27 @@ const cancel=document.createElement('button');cancel.type='button';cancel.textCo
 
 const authorImages=new Map(columnSeeds.filter(x=>x.author&&x.image).map(x=>[x.author,x.image]));
 const authorInput=f.elements.author,imageInput=f.elements.image;
+const importer=document.createElement('div');importer.className='column-import-box';
+importer.innerHTML='<strong>외부 칼럼 불러오기</strong><p>조세금융신문 기사 URL을 입력하면 제목·작성자·게시일·출처·이미지 정보를 가져옵니다. 본문은 게재 권한이 있는 원고를 직접 입력해주세요.</p><div class="column-import-row"><input type="url" id="columnImportUrl" placeholder="https://www.tfmedia.co.kr/news/article.html?no=..." aria-label="조세금융신문 기사 주소"><button type="button" data-import-article>불러오기</button></div><p role="status" aria-live="polite" data-import-status></p>';
+f.querySelector('.fields').prepend(importer);
+const importStatus=importer.querySelector('[data-import-status]');
+importer.querySelector('[data-import-article]').onclick=async()=>{
+ if(!admin||busy)return;
+ const raw=importer.querySelector('input').value.trim();let url;
+ try{url=new URL(raw);if(url.protocol!=='https:'||!['www.tfmedia.co.kr','tfmedia.co.kr'].includes(url.hostname)||url.pathname!=='/news/article.html'||!/^\d{1,12}$/.test(url.searchParams.get('no')||''))throw Error();}catch{importStatus.textContent='조세금융신문의 기사 주소를 입력해주세요.';return;}
+ const endpoint=document.querySelector('meta[name="ptg-column-import-endpoint"]')?.content;
+ if(!endpoint){f.elements.url.value=url.href;f.elements.source.value='조세금융신문';importStatus.textContent='원문 주소와 출처를 입력했습니다. 자동 추출 서버 연결 후 나머지 항목을 불러올 수 있습니다.';return;}
+ if(f.elements.title.value.trim()&&!confirm('현재 제목 등 기사 정보를 가져온 내용으로 변경할까요?'))return;
+ setBusy(true);importStatus.textContent='기사 정보를 불러오는 중입니다.';
+ try{const api=new URL(endpoint);api.searchParams.set('url',url.href);const res=await fetch(api.href,{signal:AbortSignal.timeout(15000)});const data=await res.json();if(!res.ok||data.error)throw Error(data.error||'조회 실패');
+ for(const key of ['title','date','source','url'])if(data[key])f.elements[key].value=data[key];
+ const matched=['강건','전승환','채용현','김지수'].find(n=>String(data.author||'').includes(n));
+ if(matched){authorInput.value=matched;syncImage();}
+ if(!imageInput.value&&!pendingFile&&data.image&&/^https:\/\//i.test(data.image)){imageInput.value=data.image;renderPreview();}
+ importStatus.textContent='기사 정보를 입력했습니다. 작성자, 이미지, 핵심 내용 및 원고를 확인한 뒤 저장해주세요.';
+ }catch(e){importStatus.textContent='불러오기 실패: '+e.message;}finally{setBusy(false);}
+};
+
 const fileInput=document.createElement('input');fileInput.type='file';fileInput.id='columnImageFile';fileInput.accept='image/jpeg,image/png,image/webp';fileInput.hidden=true;
 const media=document.createElement('div');media.className='column-media';media.innerHTML='<div class="column-media-preview"><span>대표 이미지 미리보기</span></div><div class="column-media-controls"><strong>대표 이미지</strong><p>작성자 기본 사진을 사용하거나 파일을 선택하세요.</p><div class="column-media-buttons"><button type="button" data-pick>이미지 선택</button><button type="button" data-default>기본 사진 사용</button><button type="button" data-remove-image>이미지 제거</button></div><small>JPG · PNG · WebP / 최대 5MB · 파일을 여기에 끌어다 놓을 수 있습니다.</small><p class="column-media-status" role="status" aria-live="polite"></p></div>';
 const imageLabel=imageInput.closest('label');imageLabel.before(media);media.append(fileInput);
