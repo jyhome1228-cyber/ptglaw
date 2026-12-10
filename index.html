@@ -46,7 +46,7 @@
 
     <section class="ptg-home-section ptg-home-needs" id="homeNeeds" aria-labelledby="homeNeedsTitle">
       <div class="ptg-home-shell">
-        <div class="ptg-home-needs-head"><h2 id="homeNeedsTitle">어떤 도움이 필요하신가요?</h2><p>현재 상황에 맞는 업무와 상담 방법을 확인해 보세요.</p></div>
+        <div class="ptg-home-head"><div><span>HOW WE CAN HELP</span><h2 id="homeNeedsTitle">어떤 도움이 필요하신가요?</h2></div><div class="ptg-home-head__side"><p>현재 상황에 맞는 업무와 상담 방법을 확인해 보세요.</p></div></div>
         <div class="ptg-home-needs-grid"><a class="ptg-home-need" href="./inheritance/"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14M6 8l-4 7h8L6 8zm12 0-4 7h8l-4-7z"/></svg><strong>부모님이 돌아가셨는데 무엇부터 해야 할까요?</strong><span>상속등기 · 상속세 · 상속재산 분할</span></a>
 <a class="ptg-home-need" href="./center/"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M2 21h20M9 10h6M9 14h6M10 21v-4h4v4"/></svg><strong>법인을 새로 설립하고 싶어요</strong><span>법인설립 · 정관 · 지분구조</span></a>
 <a class="ptg-home-need" href="./services/registry/"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg><strong>법인 등기를 변경해야 해요</strong><span>임원 중임 · 본점 이전 · 목적 변경</span></a>
@@ -286,20 +286,20 @@
   .ptg-home-editorial__links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.ptg-home-editorial__links a{display:inline-flex;align-items:center;padding:14px 20px;border-radius:12px;border:1px solid #e5e5e5;text-decoration:none;color:#242424;font-weight:600;font-size:14px}.ptg-home-editorial__links a:first-child{background:#f58220;color:#fff;border-color:#f58220}@media(max-width:640px){.ptg-home-editorial__links{flex-direction:column}.ptg-home-editorial__links a{justify-content:center}}
 
     .ptg-home-page .ptg-site-header__nav .ptg-nav-link.ptg-consult-cta{color:#fff!important;text-shadow:none!important}
-    .ptg-home-hero{height:clamp(480px,72svh,680px)!important;min-height:0!important}
+    .ptg-home-hero{height:clamp(672px,100.8svh,952px)!important;min-height:0!important}
     .ptg-home-hero__overlay{background:linear-gradient(90deg,rgba(8,13,18,.72),rgba(8,13,18,.24) 70%),linear-gradient(0deg,rgba(8,13,18,.42),transparent 55%)!important}
     .ptg-home-hero__content{align-items:center!important;padding-top:var(--header-height,88px);padding-bottom:24px!important;box-sizing:border-box}
     .ptg-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
     .ptg-hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none!important}
     .ptg-hero-primary{background:#f58220;color:#fff!important}.ptg-hero-secondary{border:1px solid #ffffffa0;color:#fff!important;background:#0002}
-    .ptg-home-needs{padding:48px 0!important;scroll-margin-top:100px}
-    .ptg-home-needs-head{margin-bottom:22px}.ptg-home-needs-head h2{font-size:26px!important;margin:0 0 8px!important;letter-spacing:-.03em}.ptg-home-needs-head p{font-size:14px!important;margin:0!important;color:#555}
-    .ptg-home-needs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .ptg-home-need{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:135px;padding:19px;border:1px solid #e4e4e4;border-radius:12px;background:#fff;color:#222!important;text-decoration:none!important;box-sizing:border-box}
-    .ptg-home-need svg{color:#f58220;flex-shrink:0}.ptg-home-need strong{font-size:16px;line-height:1.45;letter-spacing:-.03em}.ptg-home-need span{font-size:13px;color:#555;line-height:1.5}
+    .ptg-home-needs{scroll-margin-top:100px}
+    
+    .ptg-home-needs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .ptg-home-need{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:150px;padding:26px;border:1px solid var(--home-line);border-radius:14px;background:#fff;color:#222!important;text-decoration:none!important;box-sizing:border-box}
+    .ptg-home-need svg{color:#f58220;flex-shrink:0}.ptg-home-need strong{font-size:18px;line-height:1.45;letter-spacing:-.035em}.ptg-home-need span{font-size:14px;color:var(--home-text);line-height:1.57}
     .ptg-home-need:hover,.ptg-home-need:focus-visible{border-color:#f58220;background:#fff8f1}
     .ptg-home-needs-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}.ptg-home-needs-bottom p{flex:1 1 300px;font-size:14px!important;margin:0!important;color:#444}.ptg-home-needs-bottom a{font-size:14px;font-weight:700;color:#f58220!important;padding:8px 10px}.ptg-home-needs-bottom .ptg-needs-phone{color:#222!important}
-    @media(max-width:767px){.ptg-home-hero{height:clamp(420px,63svh,540px)!important}.ptg-home-hero h1{font-size:27px!important}.ptg-home-needs{padding:32px 0!important}.ptg-home-needs-head h2{font-size:22px!important}.ptg-home-needs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptg-home-need{padding:13px;min-height:145px}.ptg-home-need strong{font-size:14px}.ptg-home-need span{font-size:12px}.ptg-home-needs-bottom{gap:5px}}
+    @media(max-width:767px){.ptg-home-hero{height:clamp(588px,88.2svh,756px)!important}.ptg-home-hero h1{font-size:27px!important}.ptg-home-needs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptg-home-need{padding:13px;min-height:145px}.ptg-home-need strong{font-size:14px}.ptg-home-need span{font-size:12px}.ptg-home-needs-bottom{gap:5px}}
     @media(max-width:350px){.ptg-home-needs-grid{grid-template-columns:1fr}.ptg-hero-actions a{padding:0 12px}}
 
 </style>
