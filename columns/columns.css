@@ -194,3 +194,9 @@ body.ptg-global-ui .ptg-column-wrap .ptg-column-prose h2.ptg-editorial-reference
  body .ptg-column-wrap .ptg-column-prose p.ptg-editorial-reference{font-size:12px!important;line-height:1.68!important;margin-bottom:9px!important}
  body.ptg-global-ui .ptg-column-wrap .ptg-column-prose h2.ptg-editorial-reference-heading{font-size:15px!important}
 }
+
+
+/* Preserve original proportions; portrait crop prioritizes faces. */
+.ptg-column-card-photo img,.ptg-column-writer img{object-fit:cover!important;object-position:center 18%;max-width:none!important;display:block}
+.ptg-column-card-photo img{width:100%!important;height:100%!important}
+.ptg-column-prose img{display:block;width:auto!important;max-width:100%!important;height:auto!important;object-fit:contain;margin:20px auto}
