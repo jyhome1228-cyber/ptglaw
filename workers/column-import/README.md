@@ -1,0 +1,3 @@
+# TFMedia import
+
+Deploy worker.js as a Cloudflare module Worker. Use the deployed HTTPS URL as the content of a meta tag named `ptg-column-import-endpoint` in admin/index.html. Test with an authorized TFMedia article URL from the existing seed data. The endpoint accepts only approved TFMedia article URLs and returns metadata, not full article text. Origin filtering is not authentication; configure a Cloudflare rate-limiting rule before production use. Full text must be supplied by the administrator from an authorized manuscript. Review image rights before publication. No Firebase rules change is needed.
