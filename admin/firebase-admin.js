@@ -12,7 +12,8 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const categories={criminal:'형사',tax:'조세·세무',civil:'민사',family:'가사·상속',corporate:'기업',realestate:'부동산·건설',ip:'지식재산'};
 const form=kind=>$('#'+kind+'Form');
 function clearForm(kind){const f=form(kind);f.reset();if(kind==='news')f.elements.date.value=new Date().toLocaleDateString('sv-SE');state.editing=null;$('#'+kind+'FormTitle').textContent=kind==='news'?'뉴스 등록':'업무사례 등록';}
-function setView(kind){state.view=kind;state.editing=null;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===kind));$('#newsSection').hidden=kind!=='news';$('#casesSection').hidden=kind!=='cases';$('#weeklyArchiveSection').hidden=kind!=='weeklyReports';$('#opsSection').hidden=kind==='news'||kind==='cases'||kind==='weeklyReports';$('#contentListPanel').hidden=kind!=='news'&&kind!=='cases';if(kind==='news'||kind==='cases'){$('#listTitle').textContent=kind==='news'?'데이터베이스 뉴스':'데이터베이스 업무사례';clearForm(kind);load()}else if(kind!=='weeklyReports')renderOps(kind)}
+const viewLabels={"dashboard":["대시보드","문의 응대와 콘텐츠 운영 현황을 한 화면에서 관리합니다."],"inquiries":["문의 관리","빠른 문의와 일반 문의를 조회하고 접수 상태를 관리합니다."],"trash":["휴지통","삭제한 문의를 확인하고 복원하거나 영구 삭제합니다."],"news":["뉴스 관리","펜타곤 소식과 언론 보도 콘텐츠를 등록하고 관리합니다."],"columns":["전문가 칼럼","전문가의 기고문과 법률·세무 콘텐츠를 관리합니다."],"cases":["업무사례 관리","업무사례를 등록하고 공개 상태를 관리합니다."],"visitors":["방문자 통계","홈페이지 방문 현황과 유입 경로를 확인합니다."],"weeklyReports":["주간 리포트","주간 운영 기록과 보관된 리포트를 확인합니다."],"seo":["SEO · 메타정보","공개 페이지의 검색 관련 메타정보를 점검합니다."],"calculators":["계산기 현황","홈페이지에서 제공하는 계산 서비스를 확인합니다."]};
+function setView(kind){const info=viewLabels[kind]||viewLabels.dashboard;$('#adminCurrentView').textContent=info[0];$('#adminPageTitle').textContent=info[0];$('#adminPageDescription').textContent=info[1];state.view=kind;state.editing=null;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===kind));$('#newsSection').hidden=kind!=='news';$('#casesSection').hidden=kind!=='cases';$('#weeklyArchiveSection').hidden=kind!=='weeklyReports';$('#opsSection').hidden=kind==='news'||kind==='cases'||kind==='weeklyReports'||kind==='columns';$('#contentListPanel').hidden=kind!=='news'&&kind!=='cases';if(kind==='news'||kind==='cases'){$('#listTitle').textContent=kind==='news'?'데이터베이스 뉴스':'데이터베이스 업무사례';clearForm(kind);load()}else if(kind!=='weeklyReports'&&kind!=='columns')renderOps(kind)}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>clearForm(b.dataset.reset)));
 $('#reload').addEventListener('click',()=>load());
@@ -195,7 +196,8 @@ async function renderOps(kind){
   $('#goInquiries').onclick=()=>setView('inquiries');
   $('#goVisitors').onclick=()=>setView('visitors');
   try{
-    const [news,cases,inquiries]=await Promise.all(['news','cases','inquiries'].map(k=>getDocs(collection(db,k))));
+    const [news,cases,inquiries,columns]=await Promise.all(['news','cases','inquiries','columns'].map(k=>getDocs(collection(db,k)).catch(e=>({size:null,docs:[],error:e}))));
+    if(inquiries.error)throw inquiries.error;
     if(state.view!=='dashboard')return;
     const all=inquiries.docs.map(d=>({id:d.id,...d.data()}));
     const active=all.filter(d=>d.status!=='trashed');
@@ -205,11 +207,13 @@ async function renderOps(kind){
     const statCard=(label,total,sub,icon,kind)=>'<button type="button" class="ptg-overview-card '+(kind?'is-action':'is-static')+'" '+(kind?'data-open-inquiry="'+kind+'"':'disabled')+'><span class="ptg-overview-card-top"><span class="ptg-overview-label">'+label+'</span><span class="ptg-overview-icon" aria-hidden="true">'+icon+'</span></span><strong>'+total+'</strong><span class="ptg-overview-bottom">'+sub+(kind?'<span class="ptg-overview-arrow" aria-hidden="true">→</span>':'')+'</span></button>';
     $('#opSummary').innerHTML='<div class="ptg-overview-head"><p>접수된 문의와 등록 콘텐츠를 확인할 수 있습니다.</p>'+(pending.length?'<span class="ptg-overview-alert"><span class="ptg-alert-dot"></span> 미확인 문의 '+pending.length+'건</span>':'<span class="ptg-overview-clear">모든 문의를 확인했습니다</span>')+'</div>'+
     '<div class="ptg-overview-grid">'+
-    statCard('빠른 문의',quick.length,quickNew?'미확인 '+quickNew+'건':'모두 확인됨','✉','quick')+
-    statCard('일반 문의',general.length,generalNew?'미확인 '+generalNew+'건':'모두 확인됨','▤','general')+
-    statCard('뉴스',news.size,'등록된 소식','▧',null)+
-    statCard('업무사례',cases.size,'등록된 사례','◫',null)+
-    '</div>';
+    statCard('빠른 문의',quick.length,quickNew?'미확인 '+quickNew+'건':'모두 확인됨','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>','quick')+
+    statCard('일반 문의',general.length,generalNew?'미확인 '+generalNew+'건':'모두 확인됨','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>','general')+
+    statCard('뉴스',news.size??'—',news.error?'조회 불가':'등록된 소식','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',null)+
+    statCard('업무사례',cases.size??'—',cases.error?'조회 불가':'등록된 사례','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18"/></svg>',null)+
+    statCard('전문가 칼럼',columns.size??'—',columns.error?'조회 불가':'등록된 칼럼','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 5 6 6M4 20l5-1L21 7l-5-5L4 14z"/></svg>',null)+
+    '</div><div class="admin-recent-table"><h3>최근 문의</h3>'+ (active.length?active.slice().sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,5).map(x=>'<div class="admin-recent-row"><span>'+esc(x.name||'이름 미입력')+'</span><span>'+esc(x.category||x.message||'문의')+'</span><small>'+ (x.status==='new'?'미확인':'확인 완료')+'</small></div>').join(''):'<p class="muted">접수된 문의가 없습니다.</p>')+'</div><div class="ops-dashboard-links"><button type="button" data-admin-go="news">뉴스 등록</button><button type="button" data-admin-go="columns">칼럼 등록</button><button type="button" data-admin-go="cases">업무사례 등록</button></div>';
+    document.querySelectorAll('[data-admin-go]').forEach(b=>b.onclick=()=>document.querySelector('[data-view="'+b.dataset.adminGo+'"]')?.click());
     document.querySelectorAll('#opSummary [data-open-inquiry]').forEach(button=>button.onclick=()=>{state.inquiryFilter=button.dataset.openInquiry;setView('inquiries')});
   }catch(e){if($('#opSummary'))$('#opSummary').textContent='현황 조회 실패: '+e.message}
  }else if(kind==='columns'){
