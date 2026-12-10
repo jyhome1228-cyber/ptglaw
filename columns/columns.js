@@ -102,6 +102,16 @@ function render(){
   b.setAttribute('aria-pressed',String(id===filter));b.onclick=()=>{filter=id;render()};filters.append(b);
  });
  const aFilter=$('#columnAuthors');if(aFilter){aFilter.replaceChildren();[['all','전체 필진'],['강건','강건 변호사'],['전승환','전승환 변호사'],['채용현','채용현 변호사']].forEach(([id,name])=>{const b=document.createElement('button');b.type='button';b.className=author===id?'active':'';b.textContent=name;b.setAttribute('aria-pressed',String(author===id));b.onclick=()=>{author=id;render()};aFilter.append(b)})}
+ const profileBox=$('#columnAuthorProfile');
+ if(profileBox){
+  profileBox.replaceChildren();profileBox.hidden=author==='all';
+  if(author!=='all'){
+   const slugs={'강건':'kanggeon','전승환':'jeonseunghwan','채용현':'chaeyonghyun'};
+   const profile=authorBox({author},true);profileBox.append(profile);
+   const count=document.createElement('span');count.className='ptg-author-count';count.textContent='공개 칼럼 '+articles.filter(x=>isArticle(x)&&x.author===author).length+'편';profileBox.append(count);
+   if(slugs[author]){const link=document.createElement('a');link.href=base+'/professionals/'+slugs[author]+'/';link.textContent='전문가 프로필 보기';profileBox.append(link);}
+  }
+ }
  const grid=$('#columnGrid');grid.replaceChildren();
  const rows=articles.filter(x=>isArticle(x)&&(filter==='all'||x.category===filter)&&(author==='all'||x.author===author)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  if(!rows.length){const p=document.createElement('p');p.className='ptg-column-empty';p.textContent='해당 분야의 칼럼이 없습니다.';grid.append(p);return}
