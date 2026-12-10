@@ -81,7 +81,7 @@
     <div class="ptg-nav-item"><a class="ptg-nav-link" href="${base}/inheritance/">상속원스톱서비스</a></div>
     <div class="ptg-nav-item"><a class="ptg-nav-link" href="${base}/center/">법인설립지원센터</a></div>
     <div class="ptg-nav-item" data-dropdown><a class="ptg-nav-link" href="${base}/tools/">간편 계산</a><div class="ptg-nav-dropdown ptg-nav-dropdown--tools"><a href="${base}/tools/withholding/">3.3% 원천징수</a><a href="${base}/tools/vat/">부가세 계산</a><a href="${base}/fees/#feeCalculator">법인등기 비용</a><a href="${base}/tools/severance/">퇴직금 계산</a><a href="${base}/tools/asset-tax/">양도·증여·상속세</a></div></div>
-    <div class="ptg-nav-item"><a class="ptg-nav-link" href="${base}/contact/">문의하기</a></div>
+    <div class="ptg-nav-item"><a class="ptg-nav-link ptg-consult-cta" href="${base}/contact/">상담신청</a></div>
   </nav><button class="ptg-site-header__menu" type="button" aria-expanded="false" aria-controls="ptgSiteNav" aria-label="메뉴 열기">☰</button></div></header>`;
 
   if(footer)footer.innerHTML=`<footer class="ptg-site-footer"><div class="ptg-site-footer__inner"><div class="ptg-site-footer__top"><div class="ptg-site-footer__brand"><a href="${base}/" class="ptg-site-footer__logo"><img src="${logoSrc}" alt="Pentagon Legal & Tax Partners"></a><p class="ptg-site-footer__brand-copy">법률·세무·지식재산권·채권추심·등기를<br>하나의 해결 흐름으로 연결합니다.</p></div><nav class="ptg-site-footer__menu"><p class="ptg-site-footer__menu-title">펜타곤 소개</p><a href="${base}/about/">인사말·비전</a><a href="${base}/newsroom/">펜타곤 소식</a><a href="${base}/professionals/">구성원 소개</a><a href="${base}/location/">오시는 길</a><a href="${base}/columns/">전문가 칼럼</a></nav><nav class="ptg-site-footer__menu"><p class="ptg-site-footer__menu-title">업무</p><a href="${base}/services/">업무 분야</a><a href="${base}/cases/">업무 사례</a><p class="ptg-site-footer__menu-title" style="margin-top:18px">전문 서비스</p><a href="${base}/inheritance/">상속원스톱서비스</a><a href="${base}/center/">법인설립지원센터</a><a href="${base}/fees/">법인등기 비용 안내</a><a href="${base}/tools/">간편 계산 서비스</a></nav><div class="ptg-site-footer__contact"><p class="ptg-site-footer__menu-title">문의하기</p><div class="ptg-site-footer__contact-main"><span>대표 문의</span><a href="tel:0264475599">02-6447-5599</a></div><dl><div><dt>팩스</dt><dd>02-6447-5598</dd></div><div><dt>휴대전화</dt><dd><a href="tel:01032113132">010-3211-3132</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:yhchae@ptglaw.co.kr">yhchae@ptglaw.co.kr</a></dd></div></dl></div></div><div class="ptg-site-footer__office"><div class="ptg-site-footer__address"><span>주소</span><p>서울 서초구 반포대로30길 32, 3층 (서초동, 트러스트힐)</p></div><div class="ptg-site-footer__legal"><p>광고책임변호사 : 채용현</p><a href="${base}/privacy/">개인정보처리방침</a><a href="mailto:yhchae@ptglaw.co.kr">이메일무단수집거부</a></div></div></div></footer>`;
@@ -331,6 +331,26 @@
 
   if(!document.querySelector('script[data-ptg-heading-breaks]')){const s=document.createElement('script');s.src=`${base}/assets/js/heading-breaks.js?v=20260915-1426`;s.defer=true;s.dataset.ptgHeadingBreaks='true';document.body.appendChild(s)}
   if((path.startsWith('/inheritance/')||path.startsWith('/center/'))&&!document.querySelector('script[data-ptg-package-landing]')){const s=document.createElement('script');s.src=`${base}/assets/js/package-landing.js?v=20261014-1115`;s.defer=true;s.dataset.ptgPackageLanding='true';document.body.appendChild(s)}
+
+
+  if(header && !document.querySelector('.ptg-consult-dock')){
+    const dock=document.createElement('nav');
+    dock.className='ptg-consult-dock';dock.setAttribute('aria-label','상담 및 바로가기');
+    const icons={people:'<circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/>',book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a4 4 0 0 0-4-2H4zM20 4h-6a2 2 0 0 0-2 2v14a4 4 0 0 1 4-2h4z"/>',pin:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',phone:'<path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z"/>',chat:'<path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4z"/>'};
+    const svg=k=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+    dock.innerHTML='<a class="ptg-dock-desktop" href="'+base+'/professionals/">'+svg('people')+'<span>구성원 소개</span></a><a class="ptg-dock-desktop" href="'+base+'/columns/">'+svg('book')+'<span>전문가 칼럼</span></a><a class="ptg-dock-desktop" href="'+base+'/location/">'+svg('pin')+'<span>오시는 길</span></a><a href="tel:0264475599">'+svg('phone')+'<span>전화상담</span></a><a class="ptg-dock-consult" href="'+base+'/contact/">'+svg('chat')+'<span>상담신청</span></a>';
+    document.body.appendChild(dock);document.body.classList.add('ptg-has-consult-dock');
+    const style=document.createElement('style');style.textContent=`
+      .ptg-site-header__nav .ptg-nav-link.ptg-consult-cta{background:#c65a10!important;color:#fff!important;padding:10px 16px!important;border-radius:7px!important;white-space:nowrap!important;font-weight:700!important}
+      .ptg-consult-dock{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:8000;display:flex;flex-direction:column;background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px #00000012;font-family:Pretendard,sans-serif}
+      .ptg-consult-dock a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:13px 8px;min-width:82px;min-height:62px;box-sizing:border-box;text-decoration:none!important;color:#333!important;font-size:12px;font-weight:600;border-bottom:1px solid #eee;line-height:1.3}
+      .ptg-consult-dock a svg{color:#c65a10}.ptg-consult-dock a:hover{background:#fff4eb}.ptg-consult-dock a:focus-visible{outline:2px solid #a74a08;outline-offset:-3px}
+      .ptg-consult-dock a.ptg-dock-consult{background:#c65a10;color:#fff!important;border:0}.ptg-consult-dock a.ptg-dock-consult svg{color:#fff}
+      @media(max-width:1500px) and (min-width:981px){.ptg-consult-dock{top:auto;bottom:16px;transform:none;right:12px}.ptg-consult-dock a{min-width:72px;min-height:52px;padding:8px 6px}}
+      @media(max-width:980px){.ptg-consult-dock{top:auto;right:0;left:0;bottom:0;transform:none;flex-direction:row;border-radius:0;border:0;border-top:1px solid #ddd;padding-bottom:env(safe-area-inset-bottom,0px);z-index:8800}.ptg-consult-dock a{flex:1;flex-direction:row;min-height:56px;font-size:14px;border:0}.ptg-consult-dock .ptg-dock-desktop{display:none}.ptg-has-consult-dock{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}.ptg-has-consult-dock .ptg-quick-launch{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}}
+      @media(min-width:981px){.ptg-has-consult-dock .ptg-quick-launch{right:116px!important}}
+    `;document.head.appendChild(style);
+  }
 
   // Compact quick inquiry: Firebase 문의 DB에 저장하고 실패 시 이메일 문의 링크를 제공합니다.
   (() => {
