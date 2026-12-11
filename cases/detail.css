@@ -42,3 +42,24 @@
 .ptg-case-detail-side .ptg-case-side-lawyer__thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;image-rendering:auto!important}
 .ptg-case-detail-side .ptg-case-side-lawyer strong{font-size:15px;line-height:1.45}
 @media(max-width:767px){.ptg-case-detail-side .ptg-case-side-lawyer{grid-template-columns:70px minmax(0,1fr)}.ptg-case-detail-side .ptg-case-side-lawyer__thumb{width:70px;height:80px}}
+
+
+/* Case articles: continuous editorial surface and restrained functional accents. */
+body .ptg-case-detail-page .ptg-case-detail-hero{padding:0 0 28px!important;border:0!important;border-bottom:1px solid #d9dbde!important;border-radius:0!important;background:#fff!important}
+body .ptg-case-detail-page .ptg-case-detail-hero h2,body .ptg-case-detail-page .ptg-case-detail-hero h1{font-size:clamp(27px,3vw,36px)!important;line-height:1.45!important;letter-spacing:-.04em!important}
+body .ptg-case-detail-page .ptg-case-detail-tags span{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:#555!important}
+body .ptg-case-detail-page .ptg-case-detail-tags span:not(:last-child)::after{content:'·';margin:0 7px;color:#999}
+body .ptg-case-detail-page .ptg-case-detail-layout{gap:48px}
+body .ptg-case-detail-page .ptg-case-detail-content{border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+body .ptg-case-detail-page .ptg-case-toc{border:0!important;border-top:1px solid #d9dbde!important;border-bottom:1px solid #d9dbde!important;border-radius:0!important;background:#fff!important;padding:18px 0!important}
+body .ptg-case-detail-page .ptg-case-section{padding-bottom:30px;margin-bottom:34px}
+body .ptg-case-detail-page .ptg-case-section h3{font-size:23px!important;line-height:1.5!important}
+body .ptg-case-detail-page .ptg-case-section p{font-size:16px!important;line-height:1.85!important;color:#404448!important}
+body .ptg-case-detail-page .ptg-case-point-card{border:0!important;border-top:1px solid #e5e6e7!important;border-radius:0!important;padding:18px 0!important;background:#fff!important;box-shadow:none!important}
+body .ptg-case-detail-page .ptg-case-result-box{border:0!important;border-left:3px solid #f58220!important;border-radius:0!important;background:transparent!important;padding:4px 0 4px 18px!important}
+body .ptg-case-detail-page .ptg-case-side-card,body .ptg-case-detail-page .ptg-case-side-info{border:0!important;border-top:1px solid #d9dbde!important;border-radius:0!important;padding:18px 0!important;background:#fff!important;box-shadow:none!important}
+body .ptg-case-detail-page .ptg-case-side-lawyer{background:#fff!important;border-radius:0!important;border-bottom:1px solid #e5e6e7;padding:8px 0!important}
+body .ptg-case-detail-page .ptg-case-side-lawyer__thumb{border-radius:4px!important}
+body .ptg-case-detail-page .ptg-case-detail-list-btn{border-radius:6px!important}
+@media(max-width:1024px){body .ptg-case-detail-page .ptg-case-detail-layout{gap:28px}}
+@media(max-width:767px){body .ptg-case-detail-page .ptg-case-detail-hero h1,body .ptg-case-detail-page .ptg-case-detail-hero h2{font-size:26px!important}body .ptg-case-detail-page .ptg-case-section h3{font-size:20px!important}body .ptg-case-detail-page .ptg-case-section p{font-size:15px!important}body .ptg-case-detail-page .ptg-case-detail-hero{margin-bottom:24px}}
