@@ -92,3 +92,21 @@
   }
 }
 
+
+
+/* Text-led case index, aligned with the editorial homepage grid. */
+body .ptg-cases-page .ptg-cases-filter{gap:0!important;border-bottom:1px solid #d9dbde}
+body .ptg-cases-page .ptg-cases-filter button{border:0!important;border-radius:0!important;background:#fff!important;color:#444!important;box-shadow:none!important;padding:0 16px!important}
+body .ptg-cases-page .ptg-cases-filter button.is-active{background:#fff7ef!important;color:#a34a08!important;box-shadow:inset 0 -3px #f58220!important}
+body .ptg-cases-page .ptg-cases-grid{gap:0!important;border-top:1px solid #d9dbde}
+body .ptg-cases-page .ptg-case-card{background:#fff!important;border:0!important;border-bottom:1px solid #d9dbde!important;border-radius:0!important;padding:25px 24px!important;box-shadow:none!important}
+body .ptg-cases-page .ptg-case-card:hover{background:#faf9f7!important;transform:none!important}
+body .ptg-cases-page .ptg-case-card__result{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#a34a08!important;white-space:normal!important;text-align:right;max-width:45%;overflow-wrap:anywhere}
+body .ptg-cases-page .ptg-case-card__tags{gap:4px 10px!important}
+body .ptg-cases-page .ptg-case-card__tags span{padding:0!important;border-radius:0!important;background:transparent!important;font-size:12px!important;color:#555!important}
+body .ptg-cases-page .ptg-case-card__tags span:not(:last-child)::after{content:'·';margin-left:10px;color:#999}
+body .ptg-cases-page .ptg-case-card__title{font-size:19px!important;line-height:1.5!important}
+body .ptg-cases-page .ptg-case-card__summary{color:#555!important}
+body .ptg-cases-page .ptg-case-card__more{color:#222!important;font-weight:650}
+@media(min-width:768px){body .ptg-cases-page .ptg-case-card{border-right:1px solid #e5e6e7!important}body .ptg-cases-page .ptg-case-card:nth-child(2n){border-right:0!important}}
+@media(max-width:767px){body .ptg-cases-page .ptg-case-card{padding:22px 0!important}body .ptg-cases-page .ptg-case-card__result{max-width:100%;text-align:left}body .ptg-cases-page .ptg-cases-filter button{padding:0 11px!important}}
