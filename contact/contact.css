@@ -381,3 +381,9 @@ body .ptg-contact .contact-aside dt,body .ptg-contact .contact-aside__note{color
 @media(max-width:1024px){body .ptg-contact .contact-layout{gap:28px}}
 @media(max-width:780px){body .ptg-contact .contact-modes{grid-template-columns:1fr!important}body .ptg-contact .contact-mode{min-height:70px!important;border-right:0!important;border-bottom:1px solid #e5e6e7!important}body .ptg-contact .contact-mode:last-child{border-bottom:0!important}body .ptg-contact .contact-mode:has(input:checked){box-shadow:inset 3px 0 #f58220!important}body .ptg-contact .contact-layout{gap:36px}}
 @media(max-width:640px){body .ptg-contact .contact-hero{padding:38px 0 26px;gap:12px}body .ptg-contact .contact-hero h1{font-size:28px!important}body .ptg-contact .contact-body{padding:30px 0 52px}body .ptg-contact .contact-section-head h2{font-size:21px!important}body .ptg-contact .contact-mode{padding:13px 16px!important}}
+
+
+/* Preserve clear rounded form choices. */
+body .ptg-contact .contact-modes{gap:10px!important;border:0!important}
+body .ptg-contact .contact-modes .contact-mode:nth-child(n){border:1px solid #e4e5e7!important;border-radius:10px!important}
+body .ptg-contact .contact-mode:has(input:checked){border-color:#f58220!important;box-shadow:none!important}
