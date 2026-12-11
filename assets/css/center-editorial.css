@@ -1,0 +1,61 @@
+/* Shared editorial design for the two specialist centers. */
+body main.pc-center{letter-spacing:-.03em}
+body main.pc-center .pc-shell{width:min(calc(100% - 64px),1280px)!important;max-width:1280px!important;margin-inline:auto!important}
+body main.pc-center .pc-hero-image{border-radius:6px!important}
+body main.pc-center .pc-hero-copy--center .pc-kicker,body main.pc-center .pc-head .pc-kicker,body main.pc-center .pc-faq-grid .pc-kicker,body main.pc-center .pc-end .pc-kicker{display:none!important}
+body main.pc-center .pc-section{padding:76px 0!important;background:#fff!important}
+body main.pc-center .pc-head{align-items:baseline!important;margin-bottom:30px!important}
+body main.pc-center .pc-head h2,body main.pc-center .pc-faq-grid h2{font-size:28px!important;line-height:1.4!important;letter-spacing:-.035em!important}
+body main.pc-center .pc-head>p{font-size:14px!important;color:#555!important;line-height:1.7!important}
+body main.pc-center .pc-select-grid{gap:0!important;border-top:1px solid #d9dbde;border-bottom:1px solid #d9dbde;margin-bottom:0!important}
+body main.pc-center .pc-select-grid .pc-service{border:0!important;border-right:1px solid #e5e6e7!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;min-height:106px!important;padding:19px 22px!important;justify-content:center!important;align-items:flex-start!important}
+body main.pc-center .pc-select-grid .pc-service:last-child{border-right:0!important}
+body main.pc-center .pc-select-grid .pc-service:hover{transform:none!important;background:#faf9f7!important}
+body main.pc-center .pc-select-grid .pc-service.is-selected{background:#fff7ef!important;box-shadow:inset 0 -3px #f58220!important}
+body main.pc-center .pc-select-grid .pc-service.is-selected h3,body main.pc-center .pc-select-grid .pc-service.is-selected p{color:#222!important;opacity:1!important}
+body main.pc-center .pc-select-grid .pc-service.is-selected .pc-clean-icon{color:#f58220!important}
+body main.pc-center .pc-select-grid .pc-service .pc-clean-icon{width:25px!important;height:25px!important;min-height:0!important;margin:0 0 8px!important;background:none!important;border:0!important;border-radius:0!important;color:#f58220!important}
+body main.pc-center .pc-select-grid .pc-clean-icon svg{width:23px!important;height:23px!important}
+body main.pc-center .pc-select-grid .pc-service h3{font-size:17px!important;line-height:1.45!important;margin:0!important}
+body main.pc-center .pc-select-grid .pc-service p{font-size:13px!important;line-height:1.5!important;margin:5px 0 0!important;color:#555!important}
+body main.pc-center .pc-detail{border:0!important;border-bottom:1px solid #d9dbde!important;border-radius:0!important;box-shadow:none!important}
+body main.pc-center .pc-detail-header{padding:28px 0!important;border-bottom:1px solid #e5e6e7!important}
+body main.pc-center .pc-detail-header h3{font-size:22px!important}
+body main.pc-center .pc-detail-header .pc-kicker{display:none!important}
+body main.pc-center .pc-detail-tags{gap:8px 14px!important}
+body main.pc-center .pc-detail-tags span{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#555!important}
+body main.pc-center .pc-calc-grid{padding:26px 0!important}
+body main.pc-center .pc-calc-result{border-radius:6px!important;background:#f7f7f7!important;box-shadow:none!important}
+body main.pc-center .pc-result-kicker{letter-spacing:0!important}
+body main.pc-center .pc-process{display:grid!important;grid-template-columns:1fr!important;gap:0!important;border-top:1px solid #d9dbde}
+body main.pc-center .pc-process>div{display:grid!important;grid-template-columns:32px minmax(170px,.4fr) minmax(0,1fr);align-items:center;gap:16px;padding:20px 0!important;min-height:0!important;border:0!important;border-bottom:1px solid #e5e6e7!important;border-radius:0!important;box-shadow:none!important}
+body main.pc-center .pc-process>div .ptg-card-icon{width:25px!important;height:25px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;color:#f58220!important}
+body main.pc-center .pc-process h3{margin:0!important;font-size:17px!important}
+body main.pc-center .pc-process p{margin:0!important;font-size:14px!important;line-height:1.65!important;color:#555!important}
+body main.pc-center .pc-questions{border-top:1px solid #d9dbde}
+body main.pc-center .pc-questions details{margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #e5e6e7!important;border-radius:0!important;box-shadow:none!important}
+body main.pc-center .pc-questions summary{padding:18px 0!important;font-size:16px!important}
+body main.pc-center .pc-questions details p{font-size:14px!important;line-height:1.75!important;color:#555!important}
+body main.pc-center .pc-btn,body main.pc-center .pc-area-dialog{border-radius:6px!important}
+body main.pc-center .pc-primary{background:#f58220!important;color:#fff!important}
+body main.pc-center .pc-included-grid{gap:0!important;border-top:1px solid #d9dbde;border-bottom:1px solid #d9dbde}
+body main.pc-center .pc-included-card{border:0!important;border-right:1px solid #e5e6e7!important;border-radius:0!important;background:#fff!important;min-height:0!important;padding:20px!important;box-shadow:none!important}
+body main.pc-center .pc-included-card:last-child{border-right:0!important}
+body main.pc-center .pc-included-illustration{border-radius:0!important;background:#fff!important}
+body main.pc-center .pc-included-illustration img{object-fit:contain!important}
+body main.pc-center .pc-included-content h3{font-size:17px!important}
+body main.pc-center .pc-included-label{display:none!important}
+body main.pc-center.pi-inheritance .pi-detail-grid{padding:26px 0!important;gap:30px}
+body main.pc-center.pi-inheritance .pi-checks{gap:0!important;border-top:1px solid #e5e6e7}
+body main.pc-center.pi-inheritance .pi-checks li{border:0!important;border-bottom:1px solid #e5e6e7!important;border-radius:0!important;padding:12px 0!important;background:none!important}
+body main.pc-center.pi-inheritance .pi-checks li::before{content:'–';color:#777!important}
+body main.pc-center.pi-inheritance .pi-doc-box{border:0!important;border-left:1px solid #e5e6e7!important;border-radius:0!important;background:#fff!important;padding:0 0 0 28px!important}
+body main.pc-center.pi-inheritance .pi-fee-wrap{border-radius:6px!important}
+body main.pc-center.pi-inheritance .pi-extra-grid{gap:0!important;border-top:1px solid #d9dbde}
+body main.pc-center.pi-inheritance .pi-extra-grid details{border:0!important;border-bottom:1px solid #e5e6e7!important;border-radius:0!important;padding:0 18px!important}
+body main.pc-center.pi-inheritance .pi-extra-grid summary>span{display:none!important}
+body main.pc-center.pi-inheritance .pi-extra-fees span{border-radius:0!important;background:transparent!important;border:0!important;padding:0 8px 0 0!important}
+body main.pc-center.pi-inheritance .pi-real-case{border:0!important;border-top:1px solid #d9dbde!important;border-bottom:1px solid #d9dbde!important;border-radius:0!important;padding:24px 0!important}
+@media(max-width:1100px){body main.pc-center .pc-included-card{border-bottom:1px solid #e5e6e7!important}}
+@media(max-width:1000px){body main.pc-center.pi-inheritance .pi-doc-box{border-left:0!important;border-top:1px solid #e5e6e7!important;padding:20px 0 0!important}}
+@media(max-width:700px){body main.pc-center .pc-shell{width:calc(100% - 32px)!important}body main.pc-center .pc-section{padding:48px 0!important}body main.pc-center .pc-head h2,body main.pc-center .pc-faq-grid h2{font-size:23px!important}body main.pc-center .pc-select-grid .pc-service{padding:15px!important;min-height:98px!important;border-bottom:1px solid #e5e6e7!important}body main.pc-center .pc-select-grid .pc-service h3{font-size:15px!important}body main.pc-center .pc-process>div{grid-template-columns:25px minmax(0,1fr);gap:8px 12px}body main.pc-center .pc-process p{grid-column:2}body main.pc-center .pc-included-card{border-right:0!important}body main.pc-center .pc-calc-grid{padding:20px 0!important}body main.pc-center .pc-questions summary{font-size:15px!important}}
