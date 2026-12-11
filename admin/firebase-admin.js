@@ -13,7 +13,9 @@ const categories={criminal:'형사',tax:'조세·세무',civil:'민사',family:'
 const form=kind=>$('#'+kind+'Form');
 function clearForm(kind){const f=form(kind);f.reset();if(kind==='news')f.elements.date.value=new Date().toLocaleDateString('sv-SE');state.editing=null;$('#'+kind+'FormTitle').textContent=kind==='news'?'뉴스 등록':'업무사례 등록';}
 const viewLabels={"dashboard":["대시보드","문의 응대와 콘텐츠 운영 현황을 한 화면에서 관리합니다."],"inquiries":["문의 관리","빠른 문의와 일반 문의를 조회하고 접수 상태를 관리합니다."],"trash":["휴지통","삭제한 문의를 확인하고 복원하거나 영구 삭제합니다."],"news":["뉴스 관리","펜타곤 소식과 언론 보도 콘텐츠를 등록하고 관리합니다."],"columns":["전문가 칼럼","전문가의 기고문과 법률·세무 콘텐츠를 관리합니다."],"cases":["업무사례 관리","업무사례를 등록하고 공개 상태를 관리합니다."],"visitors":["방문자 통계","홈페이지 방문 현황과 유입 경로를 확인합니다."],"weeklyReports":["주간 리포트","주간 운영 기록과 보관된 리포트를 확인합니다."],"seo":["SEO · 메타정보","공개 페이지의 검색 관련 메타정보를 점검합니다."],"calculators":["계산기 현황","홈페이지에서 제공하는 계산 서비스를 확인합니다."]};
-function setView(kind){const info=viewLabels[kind]||viewLabels.dashboard;$('#adminCurrentView').textContent=info[0];$('#adminPageTitle').textContent=info[0];$('#adminPageDescription').textContent=info[1];state.view=kind;state.editing=null;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===kind));$('#newsSection').hidden=kind!=='news';$('#casesSection').hidden=kind!=='cases';$('#weeklyArchiveSection').hidden=kind!=='weeklyReports';$('#opsSection').hidden=kind==='news'||kind==='cases'||kind==='weeklyReports'||kind==='columns';$('#contentListPanel').hidden=kind!=='news'&&kind!=='cases';if(kind==='news'||kind==='cases'){$('#listTitle').textContent=kind==='news'?'데이터베이스 뉴스':'데이터베이스 업무사례';clearForm(kind);load()}else if(kind!=='weeklyReports'&&kind!=='columns')renderOps(kind)}
+function routeView(){const key=location.hash.slice(1);return Object.prototype.hasOwnProperty.call(viewLabels,key)?key:'dashboard';}
+window.addEventListener('hashchange',()=>{if(state.authorized&&routeView()!==state.view)setView(routeView());});
+function setView(kind){if(!Object.prototype.hasOwnProperty.call(viewLabels,kind))kind='dashboard';if(location.hash!=='#'+kind)history.pushState(null,'','#'+kind);const info=viewLabels[kind]||viewLabels.dashboard;$('#adminCurrentView').textContent=info[0];$('#adminPageTitle').textContent=info[0];$('#adminPageDescription').textContent=info[1];state.view=kind;state.editing=null;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===kind));$('#newsSection').hidden=kind!=='news';$('#casesSection').hidden=kind!=='cases';$('#weeklyArchiveSection').hidden=kind!=='weeklyReports';$('#opsSection').hidden=kind==='news'||kind==='cases'||kind==='weeklyReports'||kind==='columns';$('#contentListPanel').hidden=kind!=='news'&&kind!=='cases';if(kind==='news'||kind==='cases'){$('#listTitle').textContent=kind==='news'?'데이터베이스 뉴스':'데이터베이스 업무사례';clearForm(kind);load()}else if(kind!=='weeklyReports'&&kind!=='columns')renderOps(kind);document.dispatchEvent(new CustomEvent('ptg-admin-view',{detail:kind}));}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>clearForm(b.dataset.reset)));
 $('#reload').addEventListener('click',()=>load());
@@ -39,14 +41,14 @@ $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();msg('로�
 $('#logout').addEventListener('click',()=>signOut(auth));
 async function startAdminSession(){
  // Preserve the authenticated session across reloads, but not after the browser session ends.
- try{await setPersistence(auth,browserSessionPersistence);}catch(err){msg('로그인 세션 설정 실패: '+err.message);return;}
+ try{await setPersistence(auth,browserSessionPersistence);}catch(err){$('#loginShell').hidden=false;$('#adminBoot').hidden=true;document.body.classList.add('admin-login-mode');msg('로그인 세션 설정 실패: '+err.message);return;}
  onAuthStateChanged(auth,async user=>{
- if(stopInquiryWatch){stopInquiryWatch();stopInquiryWatch=null;}const existingOverlay=$('#ptgInquiryOverlay');if(existingOverlay)existingOverlay.hidden=true;state.authorized=false;$('#manager').hidden=true;$('#adminApp').hidden=true;$('#loginShell').hidden=false;document.body.classList.add('admin-login-mode');
- if(!user){$('#connection').textContent='로그인 필요';$('#authName').textContent='로그인 필요';$('#logout').hidden=true;return;}
+ if(stopInquiryWatch){stopInquiryWatch();stopInquiryWatch=null;}const existingOverlay=$('#ptgInquiryOverlay');if(existingOverlay)existingOverlay.hidden=true;state.authorized=false;$('#manager').hidden=true;$('#adminApp').hidden=true;$('#loginShell').hidden=true;
+ if(!user){$('#adminBoot').hidden=true;$('#loginShell').hidden=false;document.body.classList.add('admin-login-mode');$('#connection').textContent='로그인 필요';$('#authName').textContent='로그인 필요';$('#logout').hidden=true;return;}
  try{const adm=await getDoc(doc(db,'admins',user.uid));if(!adm.exists()||adm.data().role!=='admin')throw Error('관리자 권한이 등록되지 않은 계정입니다.');
  state.authorized=true;$('#connection').textContent='데이터베이스 연결됨';$('#authName').textContent=user.email;$('#logout').hidden=false;
- $('#loginShell').hidden=true;$('#adminApp').hidden=false;$('#manager').hidden=false;document.body.classList.remove('admin-login-mode');msg('');setView('dashboard');startInquiryWatch();
- }catch(err){$('#connection').textContent='관리자 권한 없음';$('#authName').textContent=user.email;$('#logout').hidden=false;msg(err.message);}
+ $('#adminBoot').hidden=true;$('#loginShell').hidden=true;$('#adminApp').hidden=false;$('#manager').hidden=false;document.body.classList.remove('admin-login-mode');msg('');setView(routeView());startInquiryWatch();
+ }catch(err){$('#adminBoot').hidden=true;$('#loginShell').hidden=false;document.body.classList.add('admin-login-mode');$('#connection').textContent='관리자 권한 없음';$('#authName').textContent=user.email;$('#logout').hidden=false;msg(err.message);}
 });
 }
 startAdminSession();
@@ -379,27 +381,28 @@ function startInquiryWatch(){
    .ptg-inquiry-modal p{font-size:15px;line-height:1.7;color:#656565;margin:0 0 26px;word-break:keep-all}
    .ptg-inquiry-modal-actions{display:flex;gap:10px}
    .ptg-inquiry-modal-actions button{border:1px solid #e3e3e3;border-radius:11px;min-height:47px;cursor:pointer;font-size:14px;font-weight:600;padding:12px 14px;background:#fff;color:#333;flex:1}
-   .ptg-inquiry-modal-actions button[data-open]{background:#e97920;color:#fff;border-color:#e97920;flex:1.6}
+   .ptg-inquiry-modal-actions button[data-open]{background:#f58220;color:#fff;border-color:#f58220;flex:1.6}
    @media(max-width:480px){.ptg-inquiry-modal{padding:26px 20px}.ptg-inquiry-modal h2{font-size:20px}.ptg-inquiry-overlay{padding:16px}}
   `;
   document.head.appendChild(style);
   overlay=document.createElement('div');overlay.id='ptgInquiryOverlay';overlay.className='ptg-inquiry-overlay';overlay.hidden=true;
-  overlay.innerHTML='<div class="ptg-inquiry-modal" role="alertdialog" aria-modal="true" aria-labelledby="ptgInquiryTitle" aria-describedby="ptgInquiryDescription"><div class="ptg-inquiry-modal-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/></svg></div><h2 id="ptgInquiryTitle">새로운 문의가 도착했어요!</h2><p id="ptgInquiryDescription">고객님이 새로운 상담 문의를 남겼습니다.</p><div class="ptg-inquiry-modal-actions"><button type="button" data-dismiss>나중에 확인</button><button type="button" data-open>문의 확인하러 가기 →</button></div></div>';
+  overlay.innerHTML='<div class="ptg-inquiry-modal" role="alertdialog" aria-modal="true" aria-labelledby="ptgInquiryTitle" aria-describedby="ptgInquiryDescription"><div class="ptg-inquiry-modal-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/></svg></div><h2 id="ptgInquiryTitle">새로운 문의가 접수되었습니다</h2><p id="ptgInquiryDescription">고객님이 새로운 상담 문의를 남겼습니다.</p><div class="ptg-inquiry-modal-actions"><button type="button" data-dismiss>나중에 확인</button><button type="button" data-open>문의 확인하기</button></div></div>';
   document.body.appendChild(overlay);
   overlay.querySelector('[data-dismiss]').addEventListener('click',()=>{overlay.hidden=true;});
   overlay.querySelector('[data-open]').addEventListener('click',()=>{overlay.hidden=true;state.inquiryFilter=null;setView('inquiries');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden){overlay.hidden=true;}});
  }
  overlay.hidden=true;
- let initialized=false,known=new Set();
+ let initialized=false,known=new Set();const noticeKey='ptgInquiryNotified:'+auth.currentUser.uid;let notified=new Set();try{notified=new Set(JSON.parse(sessionStorage.getItem(noticeKey)||'[]'));}catch{}
  stopInquiryWatch=onSnapshot(collection(db,'inquiries'),snapshot=>{
   if(!state.authorized)return;
   const fresh=snapshot.docs.filter(x=>x.data().status==='new');
   badge.textContent=String(fresh.length);badge.hidden=fresh.length===0;
   const ids=new Set(snapshot.docs.map(x=>x.id));
   const arriving=initialized?snapshot.docs.filter(x=>!known.has(x.id)&&x.data().status==='new'):[];
-  const needsNotice=!initialized?fresh:arriving;
+  const needsNotice=(!initialized?fresh:arriving).filter(x=>!notified.has(x.id));
   if(needsNotice.length){
+    for(const item of needsNotice)notified.add(item.id);try{sessionStorage.setItem(noticeKey,JSON.stringify([...notified]));}catch{}
     const count=needsNotice.length;
     const first=needsNotice[0].data();
     const kind=first.type==='quick'?'빠른 문의':'일반 문의';
