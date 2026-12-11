@@ -110,3 +110,10 @@ body .ptg-cases-page .ptg-case-card__summary{color:#555!important}
 body .ptg-cases-page .ptg-case-card__more{color:#222!important;font-weight:650}
 @media(min-width:768px){body .ptg-cases-page .ptg-case-card{border-right:1px solid #e5e6e7!important}body .ptg-cases-page .ptg-case-card:nth-child(2n){border-right:0!important}}
 @media(max-width:767px){body .ptg-cases-page .ptg-case-card{padding:22px 0!important}body .ptg-cases-page .ptg-case-card__result{max-width:100%;text-align:left}body .ptg-cases-page .ptg-cases-filter button{padding:0 11px!important}}
+
+
+/* Restore functional card boundaries; retain editorial typography. */
+body .ptg-cases-page .ptg-cases-grid{gap:16px!important;border:0!important}
+body .ptg-cases-page .ptg-cases-grid .ptg-case-card:nth-child(n){border:1px solid #e4e5e7!important;border-radius:12px!important;padding:24px!important;background:#fff!important}
+body .ptg-cases-page .ptg-cases-grid .ptg-case-card:hover{border-color:#f58220!important;background:#fffaf6!important}
+@media(max-width:767px){body .ptg-cases-page .ptg-cases-grid{gap:12px!important}body .ptg-cases-page .ptg-cases-grid .ptg-case-card:nth-child(n){padding:19px!important}}
