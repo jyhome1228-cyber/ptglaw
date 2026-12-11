@@ -80,7 +80,7 @@ async function sync(force=false){
  }catch(e){status='리포트 조회 실패: '+(e.code||e.message);console.warn('Weekly report loading:',e)}
  finally{busy=false;render()}
 }
-document.querySelector('[data-view="weeklyReports"]')?.addEventListener('click',()=>queueMicrotask(()=>{if(active()){render();void sync()}}));
+document.addEventListener('ptg-admin-view',()=>{if(active()){render();void sync()}});
 onAuthStateChanged(auth,async user=>{
  admin=false;initialized=false;records=[];if(!user)return;
  try{const member=await getDoc(doc(db,'admins',user.uid));if(!member.exists()||member.data().role!=='admin')return;admin=true;await sync()}
