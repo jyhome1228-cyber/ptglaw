@@ -39,7 +39,7 @@
   document.head.appendChild(fixedHeaderStyle);
   const header=document.querySelector('[data-site-header]');
   const footer=document.querySelector('[data-site-footer]');
-  const CSS_VERSION='20261030-mobile-footer-news-v1';
+  const CSS_VERSION='20261211-editorial-chrome-v1';
   const LOGO_VERSION='20261005-2149';
   const SERVICE_ASSET_VERSION='20261014-1115';
   const ensureCss=(key,file)=>new Promise(resolve=>{
@@ -363,7 +363,7 @@
       <div class="ptg-quick-overlay" id="ptgQuickOverlay" hidden>
         <div class="ptg-quick-dim" data-quick-close></div>
         <section class="ptg-quick-dialog" id="ptgQuickDialog" role="dialog" aria-modal="true" aria-labelledby="ptgQuickTitle">
-          <div class="ptg-quick-heading"><div><span>QUICK CONTACT</span><h2 id="ptgQuickTitle">빠른 간편문의</h2><p>필요한 업무를 간단히 남겨주세요.</p></div><button type="button" data-quick-close aria-label="닫기">×</button></div>
+          <div class="ptg-quick-heading"><div><h2 id="ptgQuickTitle">빠른 간편문의</h2><p>필요한 업무를 간단히 남겨주세요.</p></div><button type="button" data-quick-close aria-label="닫기">×</button></div>
           <form id="ptgQuickForm">
             <label>이름 <b>*</b><input type="text" name="name" autocomplete="name" placeholder="성함을 입력해 주세요" required maxlength="100"></label>
             <label>연락처 <b>*</b><input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000" required maxlength="30"></label>
@@ -407,9 +407,15 @@
     `;
     document.head.appendChild(css);document.body.appendChild(root);
     const overlay=root.querySelector('#ptgQuickOverlay'),open=root.querySelector('.ptg-quick-launch'),form=root.querySelector('#ptgQuickForm'),status=root.querySelector('#ptgQuickStatus'),fallback=root.querySelector('#ptgQuickFallback'),success=root.querySelector('#ptgQuickSuccess'),heading=root.querySelector('.ptg-quick-heading');
-    let focus=null;
-    function close(){overlay.hidden=true;document.body.style.overflow='';success.hidden=true;form.hidden=false;heading.hidden=false;status.textContent='';fallback.hidden=true;focus?.focus()}
-    open.addEventListener('click',()=>{focus=document.activeElement;overlay.hidden=false;document.body.style.overflow='hidden';form.elements.name.focus()});
+    const dock=document.querySelector('.ptg-consult-dock');
+    if(dock){
+      const quick=document.createElement('button');quick.type='button';quick.className='ptg-dock-quick';quick.setAttribute('aria-haspopup','dialog');quick.setAttribute('aria-controls','ptgQuickDialog');
+      quick.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg><span>빠른 문의</span>';
+      dock.insertBefore(quick,dock.querySelector('.ptg-dock-consult'));open.hidden=true;quick.addEventListener('click',()=>open.click());
+    }
+    let focus=null,previousOverflow='';
+    function close(){overlay.hidden=true;document.body.style.overflow=previousOverflow;success.hidden=true;form.hidden=false;heading.hidden=false;status.textContent='';fallback.hidden=true;focus?.focus()}
+    open.addEventListener('click',()=>{focus=document.activeElement;previousOverflow=document.body.style.overflow;overlay.hidden=false;document.body.style.overflow='hidden';form.elements.name.focus()});
     overlay.querySelectorAll('[data-quick-close],[data-success-close]').forEach(node=>node.addEventListener('click',close));
     document.addEventListener('keydown',e=>{if(overlay.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const items=[...overlay.querySelectorAll('button,input,textarea,a')].filter(el=>el.getClientRects().length);const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
     form.addEventListener('submit',async e=>{
@@ -496,11 +502,45 @@
     section.setAttribute('aria-label','관련 상담 안내');
     const heading=document.createElement('h3');heading.textContent='유사한 문제로 검토가 필요하신가요?';
     const copy=document.createElement('p');copy.textContent='법률·세무 사안은 사실관계에 따라 대응이 달라질 수 있습니다. 관련 상황을 알려주시면 검토 가능한 상담 절차를 안내드립니다.';
-    const a=document.createElement('a');a.href=base+'/contact/?'+params.toString();a.textContent='이 사례 관련 상담 문의하기 →';
+    const a=document.createElement('a');a.href=base+'/contact/?'+params.toString();a.textContent='이 사례 관련 상담 문의하기';
     section.append(heading,copy,a);
     content.append(section);
     return true;
   };
   const style=document.createElement('style');style.textContent='.ptg-case-consult{margin:40px 0 28px;padding:30px;border:1px solid #ece7e1;border-radius:18px;background:#faf8f6}.ptg-case-consult h3{font-size:clamp(21px,2.5vw,27px);letter-spacing:-.04em;margin:0 0 12px}.ptg-case-consult p{line-height:1.75;color:#61656b;margin:0 0 22px}.ptg-case-consult a{display:inline-flex;align-items:center;min-height:46px;padding:12px 18px;border-radius:11px;background:#f58220;color:white!important;text-decoration:none;font-weight:650}@media(max-width:640px){.ptg-case-consult{padding:22px}.ptg-case-consult a{display:flex;justify-content:center}}';document.head.append(style);
   if(!add()){const observer=new MutationObserver(()=>{if(add())observer.disconnect()});observer.observe(root,{childList:true,subtree:true});}
+})();
+
+/* Shared chrome polish; scoped to navigation and consultation UI. */
+(()=>{
+ const style=document.createElement('style');style.id='ptg-editorial-chrome';
+ style.textContent=`
+ body .ptg-site-header__nav .ptg-nav-dropdown{border-radius:6px!important;box-shadow:0 5px 18px #00000012!important}
+ body .ptg-site-header__nav .ptg-nav-dropdown a{border-radius:3px!important}
+ body .ptg-consult-dock{border-radius:6px!important;box-shadow:0 3px 12px #0000000d!important}
+ body .ptg-consult-dock a,body .ptg-consult-dock .ptg-dock-quick{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:10px 8px;min-width:76px;min-height:52px;background:#fff;border:0;border-bottom:1px solid #e5e6e7;color:#333!important;font:600 12px/1.3 Pretendard,sans-serif;cursor:pointer}
+ body .ptg-consult-dock svg{width:19px;height:19px;color:#f58220}
+ body .ptg-consult-dock .ptg-dock-quick:hover{background:#fff4eb}
+ body .ptg-consult-dock .ptg-dock-consult{background:#f58220!important;color:#fff!important}
+ body .ptg-consult-dock .ptg-dock-consult svg{color:#fff!important}
+ body .ptg-quick-launch[hidden]{display:none!important}
+ body .ptg-quick-dialog{border-radius:8px!important;box-shadow:0 12px 40px #0002!important}
+ body .ptg-quick-heading button{background:transparent!important;border-radius:0!important}
+ body .ptg-quick-heading h2{font-size:24px!important}
+ body .ptg-quick-dialog input:not([type=checkbox]),body .ptg-quick-dialog textarea{border-radius:5px!important}
+ body .ptg-quick-send{background:#f58220!important;color:#fff!important;border-radius:6px!important}
+ body .ptg-case-consult{background:#fff!important;border:0!important;border-top:1px solid #d9dbde!important;border-bottom:1px solid #d9dbde!important;border-radius:0!important;padding:24px 0!important}
+ body .ptg-case-consult a{border-radius:6px!important}
+ body .ptg-site-footer__menu a{line-height:1.6!important}
+ body .ptg-site-footer__contact dd,body .ptg-site-footer__address p{overflow-wrap:anywhere}
+ @media(max-width:980px){
+ body .ptg-consult-dock{border-radius:0!important}
+ body .ptg-consult-dock a,body .ptg-consult-dock .ptg-dock-quick{flex:1;min-width:0;min-height:56px;flex-direction:row;gap:6px;font-size:13px;padding:8px 5px;border:0}
+ body .ptg-consult-dock .ptg-dock-desktop{display:none!important}
+ body .ptg-consult-dock .ptg-dock-quick{border-left:1px solid #e5e6e7}
+ body.ptg-menu-open .ptg-consult-dock{display:none!important}
+ body .ptg-site-header__nav.open{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+ }
+ @media(max-width:380px){body .ptg-consult-dock svg{width:16px;height:16px}body .ptg-consult-dock a,body .ptg-consult-dock .ptg-dock-quick{font-size:12px}}
+ `;document.head.appendChild(style);
 })();
