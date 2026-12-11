@@ -74,8 +74,15 @@
     else category.value='법률·소송';
     if(message&&!message.value)message.placeholder='참고한 '+caseTitle+' 사례와 관련해 상담이 필요한 상황을 적어주세요.';
   }
+  const consultationTopic=!requested&&!caseTitle?relatedTopic:'';
+  if(consultationTopic){
+    const selectedCategory=safe('category',50);
+    if(Array.from(category.options).some(o=>o.value===selectedCategory))category.value=selectedCategory;
+    if(!message.value)message.value='상담 희망 내용: '+consultationTopic+'\n\n';
+    message.placeholder='현재 상황을 추가로 작성해주세요.';
+  }
   update();
-  if(requested&&window.location.hash==='#ptgContactFormTitle'){
+  if((requested||consultationTopic)&&window.location.hash==='#ptgContactFormTitle'){
     window.addEventListener('load',()=>{
       $('ptgContactFormTitle')?.scrollIntoView({behavior:'auto',block:'start'});
     },{once:true});
@@ -118,6 +125,7 @@
       '문의 분야: '+category.value,
       '중요 기한: '+(value('contactDeadline')||'없음'),
       '관심 업무사례: '+(caseTitle||'없음'),
+      '선택한 상담 유형: '+(consultationTopic||'없음'),
       '확인된 유입경로: '+(sessionStorage.getItem('ptgReferralSource')||'확인 불가')
     ];
     if(m==='corporate'){
