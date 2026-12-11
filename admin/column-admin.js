@@ -51,7 +51,7 @@ const authors=document.createElement('datalist');authors.id='columnAuthorOptions
 function clear(){f.reset();pendingFile=null;removed=false;mediaStatus.textContent='';renderPreview();f.elements.date.value=new Date().toLocaleDateString('sv-SE');editing=null;$('#columnFormTitle').textContent='전문가 칼럼 등록하기';}
 function selected(){return document.querySelector('[data-view="columns"]')?.classList.contains('active')}
 function switchView(){const active=selected();$('#columnsSection').hidden=!active;if(active){$('#opsSection').hidden=true;$('#contentListPanel').hidden=true;$('#newsSection').hidden=true;$('#casesSection').hidden=true;if(admin)load();else say('관리자 로그인 후 칼럼을 관리할 수 있습니다.');}}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>queueMicrotask(switchView)));
+document.addEventListener('ptg-admin-view',switchView);
 onAuthStateChanged(auth,async u=>{admin=false;if(u){try{const a=await getDoc(doc(db,'admins',u.uid));admin=a.exists()&&a.data().role==='admin'}catch(e){say(e.message)}}if(selected())switchView()});
 function edit(x){if(busy)return;pendingFile=null;removed=false;mediaStatus.textContent='';editing=x.id;for(const k of ['title','kicker','series','author','date','category','status','source','url','image','summary','body'])if(f.elements[k])f.elements[k].value=x[k]||'';renderPreview();$('#columnFormTitle').textContent='전문가 칼럼 수정하기';openEditor()}
 function renderList(){
