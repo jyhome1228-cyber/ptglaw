@@ -59,3 +59,20 @@ body main.pc-center.pi-inheritance .pi-real-case{border:0!important;border-top:1
 @media(max-width:1100px){body main.pc-center .pc-included-card{border-bottom:1px solid #e5e6e7!important}}
 @media(max-width:1000px){body main.pc-center.pi-inheritance .pi-doc-box{border-left:0!important;border-top:1px solid #e5e6e7!important;padding:20px 0 0!important}}
 @media(max-width:700px){body main.pc-center .pc-shell{width:calc(100% - 32px)!important}body main.pc-center .pc-section{padding:48px 0!important}body main.pc-center .pc-head h2,body main.pc-center .pc-faq-grid h2{font-size:23px!important}body main.pc-center .pc-select-grid .pc-service{padding:15px!important;min-height:98px!important;border-bottom:1px solid #e5e6e7!important}body main.pc-center .pc-select-grid .pc-service h3{font-size:15px!important}body main.pc-center .pc-process>div{grid-template-columns:25px minmax(0,1fr);gap:8px 12px}body main.pc-center .pc-process p{grid-column:2}body main.pc-center .pc-included-card{border-right:0!important}body main.pc-center .pc-calc-grid{padding:20px 0!important}body main.pc-center .pc-questions summary{font-size:15px!important}}
+
+
+/* Restore rounded interactive cards and keep process lists editorial. */
+body main.pc-center .pc-select-grid{gap:12px!important;border:0!important;margin-bottom:14px!important}
+body main.pc-center .pc-select-grid .pc-service:nth-child(n){border:1px solid #e4e5e7!important;border-radius:12px!important}
+body main.pc-center .pc-select-grid .pc-service.is-selected{border-color:#f58220!important;box-shadow:none!important}
+body main.pc-center .pc-detail{border:1px solid #e4e5e7!important;border-radius:12px!important}
+body main.pc-center .pc-detail-header{padding:25px!important}
+body main.pc-center .pc-calc-grid{padding:25px!important}
+body main.pc-center.pi-inheritance .pi-detail-grid{padding:25px!important}
+body main.pc-center .pc-included-grid{gap:12px!important;border:0!important}
+body main.pc-center .pc-included-grid .pc-included-card:nth-child(n){border:1px solid #e4e5e7!important;border-radius:12px!important}
+body main.pc-center .pc-questions{border:0!important}
+body main.pc-center .pc-questions details:nth-child(n){border:1px solid #e4e5e7!important;border-radius:10px!important;margin-bottom:8px!important;padding:0 18px!important}
+body main.pc-center.pi-inheritance .pi-extra-grid{gap:10px!important;border:0!important}
+body main.pc-center.pi-inheritance .pi-extra-grid details:nth-child(n){border:1px solid #e4e5e7!important;border-radius:10px!important}
+@media(max-width:700px){body main.pc-center .pc-detail-header,body main.pc-center .pc-calc-grid,body main.pc-center.pi-inheritance .pi-detail-grid{padding:17px!important}}
