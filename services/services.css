@@ -623,25 +623,45 @@
 .penta-business-page .penta-business-hero-grid>div:first-child>p{margin-bottom:0!important}
 @media(max-width:768px){.penta-business-page .penta-business-hero-grid>div:first-child{padding-bottom:40px!important}}
 
-/* Mobile service cards: the shared mobile reset was intended for flat rows
-   and removed the horizontal padding from these bordered cards. */
+/* Mobile service cards own their padding independently of shared row resets.
+   A single-column grid keeps icons, headings, copy and links aligned. */
 @media(max-width:767px){
-  body.ptg-global-ui .penta-business-page .penta-service-list{gap:12px!important}
-  body.ptg-global-ui .penta-business-page .penta-service-item{
-    box-sizing:border-box;min-width:0;min-height:0!important;
-    padding:20px!important;gap:0!important;
-    align-items:flex-start!important;justify-content:flex-start!important;
+  .penta-business-page .penta-service-list{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;border:0!important;
   }
-  body.ptg-global-ui .penta-business-page .penta-service-no{margin:0 0 12px!important;flex:none}
-  body.ptg-global-ui .penta-business-page .penta-service-name{margin:0 0 10px!important}
-  body.ptg-global-ui .penta-business-page .penta-service-content{width:100%;min-width:0}
-  body.ptg-global-ui .penta-business-page .penta-service-content p{margin:0!important}
-  body.ptg-global-ui .penta-business-page .penta-service-tags{margin:12px 0 0!important;gap:6px 10px!important}
-  body.ptg-global-ui .penta-business-page .penta-service-link{
-    display:inline-flex!important;align-items:center;align-self:flex-start;
-    min-height:44px;box-sizing:border-box;margin:8px 0 0!important;padding:0!important;
+  .penta-business-page .penta-service-list > .penta-service-item{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:auto!important;align-content:start!important;
+    align-items:start!important;justify-items:start!important;
+    box-sizing:border-box;width:100%!important;min-width:0;min-height:0!important;
+    padding:20px!important;gap:12px!important;
+    border:1px solid #e5e7eb!important;border-radius:14px!important;background:#fff!important;
+  }
+  .penta-business-page .penta-service-list > .penta-service-item > *{
+    grid-column:1!important;grid-row:auto!important;min-width:0;
+  }
+  .penta-business-page .penta-service-list .penta-service-no{margin:0!important}
+  .penta-business-page .penta-service-list .penta-service-name{margin:0!important;word-break:keep-all!important}
+  .penta-business-page .penta-service-list .penta-service-content{
+    display:block!important;width:100%;min-width:0;padding:0!important;
+  }
+  .penta-business-page .penta-service-list .penta-service-content p{
+    margin:0!important;word-break:keep-all!important;overflow-wrap:break-word!important;
+    text-wrap:pretty;text-wrap:balance!important;
+  }
+  .penta-business-page .penta-service-list .penta-service-tags{
+    margin:12px 0 0!important;padding:0!important;gap:6px 10px!important;
+  }
+  .penta-business-page .penta-service-list .penta-service-tags li{white-space:nowrap}
+  .penta-business-page .penta-service-list .penta-service-link{
+    display:inline-flex!important;align-items:center!important;justify-self:start!important;
+    min-height:44px;box-sizing:border-box;margin:0!important;padding:0!important;
+  }
+  .penta-business-page .penta-business-title,.penta-business-page .penta-business-desc{
+    word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance!important;
   }
 }
 @media(max-width:359px){
-  body.ptg-global-ui .penta-business-page .penta-service-item{padding:16px!important}
+  .penta-business-page .penta-service-list > .penta-service-item{padding:16px!important}
 }

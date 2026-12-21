@@ -60,7 +60,7 @@
       return;
     }
     link.rel='stylesheet';
-    link.href=`${base}/assets/css/${file}?v=${file==='text-wrap-polish.css'?'20261221-mobile-editorial-v4':CSS_VERSION}`;
+    link.href=`${base}/assets/css/${file}?v=${file==='text-wrap-polish.css'?'20261221-mobile-editorial-v5':CSS_VERSION}`;
     link.setAttribute(`data-${key}`,'true');
     document.head.appendChild(link);
   });

@@ -11,3 +11,17 @@
 .ptg-tools-page .ptg-bookmark{margin-top:0!important;margin-bottom:30px!important}
 .ptg-tools-page .ptg-bookmark + .ptg-calc-wrap{margin-top:0!important}
 @media(max-width:767px){.ptg-tools-page .ptg-bookmark{margin-bottom:22px!important}}
+
+/* On mobile, balance short calculator descriptions and avoid isolated suffixes.
+   Keep input controls and calculation/result layout unchanged. */
+@media(max-width:767px){
+  .ptg-tools-page .ptg-tools-head > h1,
+  .ptg-tools-page .ptg-tools-head > p,
+  .ptg-tools-page .ptg-bookmark__copy > h2,
+  .ptg-tools-page .ptg-bookmark__copy > p,
+  .ptg-tools-page .ptg-calc-note > p{
+    min-width:0;white-space:normal!important;
+    word-break:keep-all!important;overflow-wrap:break-word!important;
+    text-wrap:pretty;text-wrap:balance!important;
+  }
+}
