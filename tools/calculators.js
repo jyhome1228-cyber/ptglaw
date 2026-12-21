@@ -3,7 +3,7 @@
   const parse=v=>Number(String(v||'').replace(/[^0-9.-]/g,''))||0;
   const money=n=>`${format(n)}원`;
   const bindMoneyInput=(input,onChange)=>{
-    const render=()=>{const n=parse(input.value);input.value=n?format(n):'';onChange(n)};
+    const render=()=>{const raw=String(input.value||'').trim();const value=parse(raw);const n=Number.isFinite(value)&&value>=0?Math.min(1e15,Math.trunc(value)):0;input.value=n?format(n):'';onChange(n)};
     input.addEventListener('input',render);render();
   };
   const progressive=(base,brackets)=>{
@@ -36,15 +36,29 @@
     const local=withholding.querySelector('[data-local-tax]');
     const total=withholding.querySelector('[data-withheld]');
     const net=withholding.querySelector('[data-net]');
+    const grossOutput=withholding.querySelector('[data-gross]');
     const tabs=[...withholding.querySelectorAll('[data-mode]')];
     let mode='gross';
-    const calc=value=>{
-      let gross=value;
-      if(mode==='net') gross=value/0.967;
-      const income=Math.floor(gross*0.03/10)*10;
-      const localTax=Math.floor(income*0.1/10)*10;
+    // Preserve the existing 10-won truncation per tax component.
+    const calculateGross=gross=>{
+      const income=Math.floor(gross*3/1000)*10;
+      const localTax=Math.floor(income/100)*10;
       const withheld=income+localTax;
-      const takeHome=Math.max(0,Math.round(gross-withheld));
+      return {income,localTax,withheld,takeHome:gross-withheld};
+    };
+    const reverseGross=value=>{
+      const approximation=Math.floor(value/0.967);
+      // Truncation lowers tax by less than 20 won. Find the smallest
+      // integer gross whose recomputed net equals the requested amount.
+      for(let gross=Math.max(0,approximation-32);gross<=approximation+2;gross++){
+        if(calculateGross(gross).takeHome===value)return gross;
+      }
+      return approximation;
+    };
+    const calc=value=>{
+      const gross=mode==='net'?reverseGross(value):value;
+      const {income,localTax,withheld,takeHome}=calculateGross(gross);
+      if(grossOutput)grossOutput.textContent=money(gross);
       tax.textContent=money(income);local.textContent=money(localTax);total.textContent=money(withheld);net.textContent=money(takeHome);
     };
     bindMoneyInput(input,calc);
@@ -104,7 +118,7 @@
       const daily=wageValue/divisor;
       const amount=daily*30*(days/365);
       service.textContent=`${format(days)}일`;avg.textContent=money(daily);total.textContent=money(amount);
-      if(status)status.textContent=days>=365?'1년 이상 계속 근로 기준 충족 여부를 추가 확인하세요.':'재직 1년 미만으로 일반적인 법정 퇴직금 대상이 아닐 수 있습니다.';
+      if(status)status.textContent=!start.value||!end.value?'입사일과 퇴직일을 입력해 주세요.':end.value<=start.value?'퇴직일은 입사일보다 이후여야 합니다.':days>=365?'1년 이상 계속 근로 기준 충족 여부를 추가 확인하세요.':'재직 1년 미만으로 일반적인 법정 퇴직금 대상이 아닐 수 있습니다.';
     };
     bindMoneyInput(wages,n=>{wageValue=n;calc()});
     [start,end,avgDays].forEach(el=>el.addEventListener('input',calc));calc();
