@@ -104,7 +104,7 @@
       const daily=wageValue/divisor;
       const amount=daily*30*(days/365);
       service.textContent=`${format(days)}일`;avg.textContent=money(daily);total.textContent=money(amount);
-      if(status)status.textContent=days>=365?'1년 이상 계속근로 기준 충족 여부를 추가 확인하세요.':'재직 1년 미만으로 일반적인 법정 퇴직금 대상이 아닐 수 있습니다.';
+      if(status)status.textContent=days>=365?'1년 이상 계속 근로 기준 충족 여부를 추가 확인하세요.':'재직 1년 미만으로 일반적인 법정 퇴직금 대상이 아닐 수 있습니다.';
     };
     bindMoneyInput(wages,n=>{wageValue=n;calc()});
     [start,end,avgDays].forEach(el=>el.addEventListener('input',calc));calc();

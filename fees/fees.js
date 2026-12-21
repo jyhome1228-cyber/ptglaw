@@ -116,7 +116,7 @@
     regionHelp.textContent=isFormation?'설립 지역에 따라 등록면허세 등 비용이 달라집니다.':'등기 대상 법인의 소재지와 설립 후 경과기간을 선택해 주세요.';
   }
   function resetCalculation(){
-    result.innerHTML='<div class="fees-calc-placeholder"><span>ESTIMATED COST</span><strong>예상 비용 계산</strong><p>업무·금액·지역을 선택한 다음 <b>예상 비용 계산하기</b>를 눌러주세요.</p></div>';
+    result.innerHTML='<div class="fees-calc-placeholder"><span>ESTIMATED COST</span><strong>예상 비용 계산</strong><p>업무·금액·지역을 선택한 다음 <span class="ptg-keep-phrase"><b>예상 비용 계산하기</b>를 눌러 주세요.</span></p></div>';
   }
   function calculate() {
     const item=calculatorItems.find(i=>i.kind===svc.value);

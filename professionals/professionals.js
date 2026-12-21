@@ -34,7 +34,17 @@
     buttons.forEach(button=>button.addEventListener('click',()=>{
       buttons.forEach(btn=>btn.classList.remove('is-active'));
       button.classList.add('is-active');
-      if(box)box.innerHTML=`<strong>${button.dataset.title||button.textContent.trim()}</strong><p>${button.dataset.desc||''}</p>`;
+      if(box){
+        const title=document.createElement('strong'),desc=document.createElement('p');
+        title.textContent=button.dataset.title||button.textContent.trim();
+        const words=(button.dataset.desc||'').trim().split(/\s+/);
+        const ending=words.slice(-3).join(' ');
+        if(words.length>=6&&ending.length<=25){
+          const phrase=document.createElement('span');phrase.className='ptg-keep-phrase';phrase.textContent=ending;
+          desc.append(document.createTextNode(words.slice(0,-3).join(' ')+' '),phrase);
+        }else desc.textContent=button.dataset.desc||'';
+        box.replaceChildren(title,desc);
+      }
     }));
 
     const path=location.pathname;

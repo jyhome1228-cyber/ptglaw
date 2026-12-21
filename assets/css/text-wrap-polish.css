@@ -111,3 +111,44 @@ body.ptg-global-ui .ptg-home-need .ptg-need-term {
     text-wrap:balance !important;
   }
 }
+
+/* Balance each existing prose sentence independently. */
+body.ptg-global-ui .ptg-editorial-sentence {
+  display:block;
+  font:inherit;
+  color:inherit;
+  min-inline-size:0;
+}
+@media(max-width:767px){
+  body.ptg-global-ui :is(
+    .ptg-hero-slide > p,
+    .ptg-team-head__text > p:last-child,
+    .ptg-person-card__desc,.ptg-profile__summary,.ptg-field-desc > p,
+    .ptg-field-list button,.ptg-field-desc > strong,
+    .penta-business-hero-grid p,.penta-business-hero-grid h1,
+    .penta-case-head p,.penta-case-head h2,
+    .penta-process-item p,.penta-business-desc,.penta-cta-box p,
+    .pcp-hero-copy > p,.pcp-head > p,.pcp-tab,.pcp-detail > p,
+    .pcp-step > p,.pcp-more details > p,.pcp-more summary,
+    .pcp-cta-inner p,.pcp-tags > span,.ptg-search-faq details > p,
+    .fees-section-top p,.fees-hero p,.fees-info-grid p,
+    .fees-calc-placeholder > p,.fees-final-wrap p:not(.fees-eyebrow),
+    .fees-area-desc,.ptg-tools-head > p,.ptg-bookmark__copy > p:not(.ptg-bookmark__eyebrow),
+    .ptg-calc-status,.ptg-calc-note > p,.ptg-result-share__head > span,
+    .ptg-editorial-sentence
+  ){
+    white-space:normal !important;
+    word-break:keep-all !important;
+    overflow-wrap:break-word !important;
+    min-inline-size:0;
+    text-wrap:pretty;
+    text-wrap:balance !important;
+  }
+}
+
+/* Neutral inline typography on desktop as well as mobile, avoiding
+   inherited accent treatments intended for unrelated card spans. */
+body.ptg-global-ui :is(.ptg-keep-phrase,.ptg-editorial-sentence){
+  font:inherit !important;
+  color:inherit !important;
+}
