@@ -48,3 +48,66 @@ body.ptg-global-ui .contact-aside .ptg-address-detail {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+
+/* Keep card keywords intact without adding manual line breaks. */
+body.ptg-global-ui .ptg-home-need > .ptg-need-tags {
+  display:block !important;
+  min-width:0;
+  white-space:normal !important;
+  word-break:keep-all !important;
+  overflow-wrap:break-word !important;
+}
+body.ptg-global-ui .ptg-home-need .ptg-need-term {
+  display:inline-block !important;
+  max-inline-size:100%;
+  margin:0 !important;
+  padding:0 !important;
+  font:inherit !important;
+  color:inherit !important;
+  white-space:normal !important;
+  word-break:keep-all !important;
+  overflow-wrap:break-word !important;
+}
+/* Preserve desktop flow. On phones, treat short phrases as units rather
+   than forcing a fixed <br> at a particular device width. */
+@media (max-width:767px) {
+  body.ptg-global-ui .ptg-keep-phrase {
+    display:inline-block !important;
+    max-inline-size:100%;
+    min-inline-size:0;
+    margin:0 !important;
+    padding:0 !important;
+    font:inherit !important;
+    color:inherit !important;
+    white-space:normal !important;
+    word-break:keep-all !important;
+    overflow-wrap:break-word !important;
+    text-wrap:balance !important;
+  }
+  body.ptg-global-ui :is(
+    .ptg-home-need > strong,.ptg-home-need > .ptg-need-tags,
+    .ptg-home-needs-bottom > p,.ptg-home-head__side > p,
+    .ptg-home-tool-grid > a > p,.ptg-needs-dialog h2,
+    .ptg-needs-dialog h3,.ptg-needs-dialog .ptg-needs-dialog-tag,
+    .ptg-needs-dialog .ptg-needs-checks li,
+    .about-hero__content > h1,.about-hero__content > p,
+    .about-intro__title > h2,.about-intro__copy > p,
+    .about-section__head > h2,.about-section__head > p,
+    .about-standard > h3,.about-standard > p,.about-promise-card > p,
+    .about-identity__copy > h2,.about-identity__copy > p,
+    .about-value > p,.about-final__box > p,
+    .page-hero:has(+ .ptg-location-page) p,
+    .ptg-location-lead,.ptg-location-info dd,.ptg-location-info dd > span,
+    .ptg-location-support-head > p,.ptg-location-support-row p,
+    .ptg-newsroom-head p,.ptg-newsroom-card__body > h2,
+    .ptg-newsroom-card__body > p,.ptg-profile__summary,
+    .ptg-column-heading > p
+  ){
+    min-width:0;
+    white-space:normal !important;
+    word-break:keep-all !important;
+    overflow-wrap:break-word !important;
+    text-wrap:pretty;
+    text-wrap:balance !important;
+  }
+}
