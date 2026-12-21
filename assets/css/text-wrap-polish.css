@@ -1,0 +1,50 @@
+/* Korean editorial wrapping. Keep the established typography, card sizes and
+   layout; shorten neither content nor the legal/tax descriptions. */
+body.ptg-global-ui main p {
+  text-wrap: pretty;
+}
+
+/* Brief descriptions are balanced instead of leaving a single short suffix
+   on the last line. Long articles retain conventional left-aligned wrapping. */
+body.ptg-global-ui :is(
+  .ptg-home-tool-grid > a > p,
+  .ptg-home-case > p,
+  .about-standard-list > .about-standard p,
+  .ptg-column-heading > p,
+  .ptg-column-card-summary,
+  .ptg-person-card__desc,
+  .ptg-profile__summary,
+  .penta-business-desc,
+  .penta-service-content > p,
+  .pcp-hero-copy > p,
+  .pcp-highlight > span,
+  .pc-included-content > p,
+  .ptg-tool-card > p,
+  .ptg-calc-note > p,
+  .ptg-needs-dialog .ptg-needs-intro,
+  .ptg-needs-dialog .ptg-needs-help > p,
+  .ptg-needs-dialog .ptg-needs-disclaimer
+) {
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty;
+  text-wrap: balance !important;
+}
+
+/* Balance operates on the block that owns the line box. These descriptions
+   were inline spans and therefore need a block within their existing card. */
+body.ptg-global-ui .pcp-highlight > span {
+  display: block;
+  min-width: 0;
+}
+
+/* Keep a building-name parenthesis together when it fits on a single line;
+   very narrow screens may still break inside it rather than overflow. */
+body.ptg-global-ui .contact-aside .ptg-address-detail {
+  display: inline-block;
+  max-inline-size: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}

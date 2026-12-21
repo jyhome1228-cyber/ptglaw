@@ -64,7 +64,7 @@
     link.setAttribute(`data-${key}`,'true');
     document.head.appendChild(link);
   });
-  const sharedCssReady=Promise.all(['universal.css','seed-final.css','chrome.css','structural-foundation.css','service-hero-clean.css','completion-polish.css','package-landing.css','alignment.css','rounded-system.css','mobile-qa.css'].map((file,i)=>ensureCss(['ptg-universal','ptg-seed-final','ptg-chrome','ptg-structural-foundation','ptg-service-hero-clean','ptg-completion-polish','ptg-package-landing','ptg-alignment','ptg-rounded-system','ptg-mobile-qa'][i],file)));
+  const sharedCssReady=Promise.all(['universal.css','seed-final.css','chrome.css','structural-foundation.css','service-hero-clean.css','completion-polish.css','package-landing.css','alignment.css','rounded-system.css','mobile-qa.css','text-wrap-polish.css'].map((file,i)=>ensureCss(['ptg-universal','ptg-seed-final','ptg-chrome','ptg-structural-foundation','ptg-service-hero-clean','ptg-completion-polish','ptg-package-landing','ptg-alignment','ptg-rounded-system','ptg-mobile-qa','ptg-text-wrap-polish'][i],file)));
   document.body.classList.add('ptg-global-ui','ptg-notice-hidden');
   document.documentElement.style.setProperty('--notice-height','0px');
   document.body.style.setProperty('--notice-height','0px');
