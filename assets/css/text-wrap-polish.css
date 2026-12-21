@@ -152,3 +152,82 @@ body.ptg-global-ui :is(.ptg-keep-phrase,.ptg-editorial-sentence){
   font:inherit !important;
   color:inherit !important;
 }
+
+/* The selected service surface is pale orange, not solid orange.
+   Override the legacy white descendant rule including the SVG itself. */
+body.ptg-global-ui main.pc-center .pc-select-grid .pc-service:is(.is-selected,[aria-selected="true"]) .pc-clean-icon,
+body.ptg-global-ui main.pc-center .pc-select-grid .pc-service:is(.is-selected,[aria-selected="true"]) .pc-clean-icon svg,
+body.ptg-global-ui main.pc-center .pc-select-grid .pc-service:is(.is-selected,[aria-selected="true"]) .pc-clean-icon svg * {
+  color:#f58220 !important;
+  stroke:#f58220 !important;
+  fill:none !important;
+}
+body.ptg-global-ui main.pc-center .pc-calc-form .pc-calc-submit{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  text-align:center !important;
+}
+/* Keep the separator attached to its preceding service keyword. */
+body.ptg-global-ui main.pc-center .pc-service p .ptg-service-keyword {
+  display:inline-block !important;
+  font:inherit !important;
+  color:inherit !important;
+  margin:0 !important;
+  padding:0 !important;
+  max-inline-size:100%;
+  white-space:normal !important;
+  word-break:keep-all !important;
+  overflow-wrap:break-word !important;
+}
+body.ptg-global-ui main.pc-center .pc-questions summary .ptg-faq-question {
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  font:inherit !important;
+  color:inherit !important;
+  font-weight:inherit !important;
+}
+@media(max-width:767px){
+  body.ptg-global-ui :is(
+    main.pc-center .pc-head > p,main.pc-center .pc-hero-copy p,
+    main.pc-center .pc-service h3,main.pc-center .pc-service p,
+    main.pc-center .pc-detail-header > p,main.pc-center .pc-detail-tags span,
+    main.pc-center .pi-panel-note,main.pc-center .pi-checks li,
+    main.pc-center .pi-doc-box li,main.pc-center .pc-integrated-foot p,
+    main.pc-center .pi-fee-notes p,main.pc-center .pi-fee-actions p,
+    main.pc-center .pc-process p,main.pc-center .pi-extra-body p,
+    main.pc-center .pi-service-notice,main.pc-center .pc-questions details > p,
+    main.pc-center .ptg-faq-question,main.pc-center .pc-condition-note,
+    main.pc-center .pc-form-foot,main.pc-center .pc-calc-form > p,
+    main.pc-center .pc-included-note,main.pc-center .pc-end p,
+    .ptg-cases-head > p,.ptg-case-card__title,.ptg-case-card__meta span,
+    .ptg-tool-card > h2,.ptg-tool-card > p
+  ){
+    white-space:normal !important;
+    word-break:keep-all !important;
+    overflow-wrap:break-word !important;
+    min-inline-size:0;
+    text-wrap:pretty;
+    text-wrap:balance !important;
+  }
+  /* Retain list-summary clamping and tag wrapping rather than changing the
+     editorial length or content of published matters. */
+  body.ptg-global-ui .ptg-cases-page .ptg-case-card__summary{
+    word-break:keep-all !important;
+    overflow-wrap:break-word !important;
+    text-wrap:pretty !important;
+  }
+  body.ptg-global-ui .ptg-cases-page .ptg-case-card__tags span{
+    max-inline-size:100%;
+    white-space:normal !important;
+    word-break:keep-all !important;
+    overflow-wrap:break-word !important;
+  }
+}
+
+@media(max-width:767px){
+  body.ptg-global-ui main.pc-center .pc-questions summary > span {flex:0 0 auto;}
+  body.ptg-global-ui .ptg-tool-card .ptg-tool-card__meta {margin-bottom:18px !important;}
+  body.ptg-global-ui .ptg-tool-card .ptg-tool-card__link {padding-top:16px !important;}
+}

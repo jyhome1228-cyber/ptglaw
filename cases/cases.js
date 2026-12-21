@@ -56,7 +56,7 @@
     article.className='ptg-case-card';
     article.dataset.categories=categories.join(' ');
     const href=getHref(item);
-    article.innerHTML=`<div class="ptg-case-card__top"><div class="ptg-case-card__meta-wrap"><div class="ptg-case-card__meta"><span>${esc(item.meta1||({criminal:'형사',tax:'조세·세무',civil:'민사',family:'가사·상속',corporate:'기업',realestate:'부동산·건설',ip:'지식재산'}[categories[0]]||'업무사례'))}</span>${item.meta2?`<i></i><span>${esc(item.meta2)}</span>`:''}</div></div><span class="ptg-case-card__result">${esc(item.result||'')}</span></div><a class="ptg-case-card__title" href="${esc(href)}">${esc(item.title||'')}</a><p class="ptg-case-card__summary">${esc(item.summary||'')}</p><div class="ptg-case-card__tags">${tags.map(v=>`<span>${esc(v)}</span>`).join('')}</div><a class="ptg-case-card__more" href="${esc(href)}">사례 자세히 보기 →</a>`;
+    article.innerHTML=`<div class="ptg-case-card__top"><div class="ptg-case-card__meta-wrap"><div class="ptg-case-card__meta"><span>${esc(item.meta1||({criminal:'형사',tax:'조세·세무',civil:'민사',family:'가사·상속',corporate:'기업',realestate:'부동산·건설',ip:'지식재산'}[categories[0]]||'업무사례'))}</span>${item.meta2?`<i></i><span>${esc(item.meta2)}</span>`:''}</div></div><span class="ptg-case-card__result">${esc(item.result||'')}</span></div><a class="ptg-case-card__title" href="${esc(href)}">${esc(item.title||'')}</a><p class="ptg-case-card__summary">${esc(item.summary||'')}</p><div class="ptg-case-card__tags">${tags.map(v=>`<span>${esc(v)}</span>`).join('')}</div><a class="ptg-case-card__more" href="${esc(href)}">사례 자세히 보기</a>`;
     return article;
   });
 
