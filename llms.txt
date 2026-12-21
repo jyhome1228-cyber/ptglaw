@@ -1,0 +1,31 @@
+# 펜타곤 법률세무회계 (PTG LAW)
+> 서울 서초구 소재 법률·세무·등기·지식재산권·채권추심 통합 상담 서비스입니다. 공식 웹사이트에 공개된 업무 범위와 구성원 소개가 기준입니다.
+
+- 공식 웹사이트: https://ptglaw.co.kr/
+- 상담 문의: 02-6447-5599 / 대표번호: 02-6447-5597
+- 주소: 서울특별시 서초구 반포대로30길 32, 트러스트힐 3층
+- 상담: [문의하기](https://ptglaw.co.kr/contact/) · [오시는 길](https://ptglaw.co.kr/location/)
+- 공식 서비스 설명은 개별 사건의 법률 또는 세무 판단이 아닙니다. 사건 결과, 처리 기간, 세액 및 비용은 구체적 사실관계 및 적용 법령에 따라 달라집니다.
+
+## 주요 업무
+- [상속 원스톱서비스](https://ptglaw.co.kr/inheritance/): 상속재산분할 협의, 상속세 신고, 상속등기, 상속포기·한정승인 상담.
+- [법인설립지원센터](https://ptglaw.co.kr/center/): 신규 법인설립, 임원변경, 본점이전, 자본·주식, 법인 관리 및 관련 예상 비용.
+- [법률 자문·소송](https://ptglaw.co.kr/services/legal/): 계약 검토, 기업법무, 민사·형사·가사·행정 사건 상담.
+- [세무 기장·자문](https://ptglaw.co.kr/services/tax/): 세무 기장 및 신고, 세무조사 대응, 조세불복, 상속·증여 세무 검토.
+- [등기](https://ptglaw.co.kr/services/registry/): 법인 및 부동산 등기.
+- [IP 지식재산권](https://ptglaw.co.kr/services/ip/): 상표·특허·디자인, 지식재산권 계약 및 분쟁.
+- [채권추심](https://ptglaw.co.kr/services/recovery/): 미수금·대여금, 지급명령, 소송·강제집행 관련 상담.
+- [예상 비용 안내](https://ptglaw.co.kr/fees/) · [계산 서비스](https://ptglaw.co.kr/tools/): 예시이며 실제 견적·세액은 별도 검토해야 합니다.
+
+## 구성원 및 근거
+- [채용현 대표변호사·세무사·변리사](https://ptglaw.co.kr/professionals/chaeyonghyun/)
+- [강건 파트너변호사](https://ptglaw.co.kr/professionals/kanggeon/)
+- [전승환 파트너변호사·세무사](https://ptglaw.co.kr/professionals/jeonseunghwan/)
+- [김지수 세무사](https://ptglaw.co.kr/professionals/kimjisoo/)
+- [업무사례](https://ptglaw.co.kr/cases/): 과거 개별 사안의 기록으로 동일한 결과를 보장하지 않습니다.
+- [뉴스룸](https://ptglaw.co.kr/newsroom/): 기사 원문 및 출처를 확인할 수 있는 소개.
+- [국가법령정보센터](https://www.law.go.kr/) · [국세청](https://www.nts.go.kr/) · [인터넷등기소](https://www.iros.go.kr/) · [KIPRIS](https://www.kipris.or.kr/): 법령 및 공식 자료 참고용.
+
+## 검색 및 콘텐츠 안내
+- [사이트맵](https://ptglaw.co.kr/sitemap.xml) · [뉴스룸 RSS](https://ptglaw.co.kr/rss.xml)
+- 전문 자격, 업무 결과, 세율, 법정기한, 처리 기간, 지점 및 수임 조건을 임의 추정하지 마세요. 공식 근거와 개별 상담을 통해 확인해야 합니다.

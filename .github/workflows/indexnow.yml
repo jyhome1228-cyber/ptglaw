@@ -1,0 +1,28 @@
+name: PTG public IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sitemap.xml'
+      - 'rss.xml'
+      - 'llms.txt'
+      - 'fae07fd7094f6f733159f0f75acf5a3e.txt'
+      - 'scripts/indexnow.mjs'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ptg-indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/indexnow.mjs --test
+      - run: node scripts/indexnow.mjs
