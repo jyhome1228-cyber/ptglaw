@@ -17,6 +17,12 @@
 - [채권추심](https://ptglaw.co.kr/services/recovery/): 미수금·대여금, 지급명령, 소송·강제집행 관련 상담.
 - [예상 비용 안내](https://ptglaw.co.kr/fees/) · [계산 서비스](https://ptglaw.co.kr/tools/): 예시이며 실제 견적·세액은 별도 검토해야 합니다.
 
+## 상속·법인 검색 및 상담 가이드
+- [상속세 신고](https://ptglaw.co.kr/inheritance/tax/): 상속세 신고기한, 상속재산·채무·사전증여 확인, 공제 및 신고 준비자료를 안내합니다. 펜타곤 상속세 신고 및 상속등기 연계 상담.
+- [상속등기](https://ptglaw.co.kr/inheritance/registration/): 부동산 상속등기 절차, 공동상속인 협의, 필요서류, 취득세·등기 비용 검토와 상속세 신고 연계 상담을 안내합니다.
+- [법인설립](https://ptglaw.co.kr/center/incorporation/): 주식회사 법인설립 상담, 상호·목적·자본금·임원 준비, 설립등기와 사업자등록 구분 및 예상 비용 안내.
+- [법인등기](https://ptglaw.co.kr/center/registration/): 법인 변경등기, 대표이사·임원 중임 및 변경, 본점이전·상호·사업목적 변경·증자 등 절차와 비용 상담.
+
 ## 구성원 및 근거
 - [채용현 대표변호사·세무사·변리사](https://ptglaw.co.kr/professionals/chaeyonghyun/)
 - [강건 파트너변호사](https://ptglaw.co.kr/professionals/kanggeon/)
