@@ -622,3 +622,26 @@
 .penta-business-page .penta-business-hero-grid>div:first-child{padding-bottom:64px!important}
 .penta-business-page .penta-business-hero-grid>div:first-child>p{margin-bottom:0!important}
 @media(max-width:768px){.penta-business-page .penta-business-hero-grid>div:first-child{padding-bottom:40px!important}}
+
+/* Mobile service cards: the shared mobile reset was intended for flat rows
+   and removed the horizontal padding from these bordered cards. */
+@media(max-width:767px){
+  body.ptg-global-ui .penta-business-page .penta-service-list{gap:12px!important}
+  body.ptg-global-ui .penta-business-page .penta-service-item{
+    box-sizing:border-box;min-width:0;min-height:0!important;
+    padding:20px!important;gap:0!important;
+    align-items:flex-start!important;justify-content:flex-start!important;
+  }
+  body.ptg-global-ui .penta-business-page .penta-service-no{margin:0 0 12px!important;flex:none}
+  body.ptg-global-ui .penta-business-page .penta-service-name{margin:0 0 10px!important}
+  body.ptg-global-ui .penta-business-page .penta-service-content{width:100%;min-width:0}
+  body.ptg-global-ui .penta-business-page .penta-service-content p{margin:0!important}
+  body.ptg-global-ui .penta-business-page .penta-service-tags{margin:12px 0 0!important;gap:6px 10px!important}
+  body.ptg-global-ui .penta-business-page .penta-service-link{
+    display:inline-flex!important;align-items:center;align-self:flex-start;
+    min-height:44px;box-sizing:border-box;margin:8px 0 0!important;padding:0!important;
+  }
+}
+@media(max-width:359px){
+  body.ptg-global-ui .penta-business-page .penta-service-item{padding:16px!important}
+}
